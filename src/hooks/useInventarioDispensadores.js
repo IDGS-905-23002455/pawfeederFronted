@@ -1,3 +1,4 @@
+import { toast } from '../ui/toast.js'
 import { useCallback, useEffect, useState } from 'react'
 import { api } from '../api.js'
 
@@ -50,27 +51,27 @@ export function useInventarioDispensadores() {
     const nombre = nuevoNombre?.trim()
 
     if (!nombre) {
-      window.alert('Por favor ingresa el nombre del dispensador.')
+      toast.info('Por favor ingresa el nombre del dispensador.')
       return
     }
     if (/^\d+$/.test(nombre)) {
-      window.alert('El nombre debe contener letras, no solo números.')
+      toast.info('El nombre debe contener letras, no solo números.')
       return
     }
     if (!/[a-zA-ZáéíóúÁÉÍÓÚñÑ]/.test(nombre)) {
-      window.alert('El nombre debe incluir al menos una letra.')
+      toast.info('El nombre debe incluir al menos una letra.')
       return
     }
 
     setCargando(true)
     try {
       await api.crearProducto({ nombre, stock: 0 })
-      window.alert(`¡Dispensador '${nombre}' registrado!`)
+      toast.info(`¡Dispensador '${nombre}' registrado!`)
       setNuevoNombre('')
       cargarTodo()
     } catch (err) {
       const msj = typeof err?.body === 'string' ? err.body : 'Error al registrar.'
-      window.alert(msj)
+      toast.info(msj)
       setCargando(false)
     }
   }
@@ -81,11 +82,11 @@ export function useInventarioDispensadores() {
     setCargando(true)
     try {
       const res = await api.fabricarDispensador(productoId)
-      window.alert(res?.mensaje || '¡Dispensador fabricado!')
+      toast.info(res?.mensaje || '¡Dispensador fabricado!')
       cargarTodo()
     } catch (err) {
       const msj = typeof err?.body === 'string' ? err.body : 'No hay suficiente stock de componentes.'
-      window.alert(`Error: ${msj}`)
+      toast.info(`Error: ${msj}`)
       setCargando(false)
     }
   }
@@ -96,7 +97,7 @@ export function useInventarioDispensadores() {
       setUnidades((prev) => prev.map((u) => (u.id === dispensadorId ? { ...u, estado: nuevoEstado } : u)))
       cargarConteo()
     } catch {
-      window.alert('No se pudo actualizar el estado.')
+      toast.info('No se pudo actualizar el estado.')
     }
   }
 

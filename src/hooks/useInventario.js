@@ -1,5 +1,6 @@
-﻿import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { api } from '../api.js'
+import { toast } from '../ui/toast.js'
 
 function mapPedido(p) {
   return {
@@ -81,15 +82,15 @@ export function useInventario() {
     const proveedor = proveedores.find((p) => p.id === Number(pedidoProveedorId))
 
     if (!componente) {
-      window.alert('Selecciona un componente para el pedido.')
+      toast.warn('Selecciona un componente para el pedido.')
       return
     }
     if (!proveedor) {
-      window.alert('Selecciona un proveedor para el pedido.')
+      toast.warn('Selecciona un proveedor para el pedido.')
       return
     }
     if (!Number.isInteger(pedidoCantidad) || pedidoCantidad <= 0) {
-      window.alert('La cantidad debe ser un número entero mayor a 0.')
+      toast.warn('La cantidad debe ser un número entero mayor a 0.')
       return
     }
 
@@ -105,26 +106,17 @@ export function useInventario() {
       setPedidoComponenteId(null)
       setPedidoProveedorId(null)
       setPedidoCantidad(10)
-      window.alert(`Pedido ${pedido.folio} registrado:\n${pedido.componente} x${pedido.cantidad} → ${pedido.proveedor}`)
+      toast.success(`Pedido ${pedido.folio} registrado: ${pedido.componente} x${pedido.cantidad} → ${pedido.proveedor}`)
     } catch (err) {
       const msj = typeof err?.body === 'string' ? err.body : err?.body?.mensaje || 'No se pudo registrar el pedido.'
-      window.alert(msj)
+      toast.error(typeof msj === "string" ? msj : "Ocurrió un error.")
     } finally {
       setCargando(false)
     }
   }
 
   const verDetallePedido = (pedido) => {
-    window.alert(
-      [
-        `Folio: ${pedido.folio}`,
-        `Proveedor: ${pedido.proveedor}`,
-        `Componente: ${pedido.componente}`,
-        `Cantidad: ${pedido.cantidad} ${pedido.unidadMedida}`,
-        `Fecha: ${pedido.fecha}`,
-        `Estado: ${pedido.estado}`,
-      ].join('\n'),
-    )
+    toast.info([`Folio: ${pedido.folio}`, `Proveedor: ${pedido.proveedor}`, `Componente: ${pedido.componente}`, `Cantidad: ${pedido.cantidad} ${pedido.unidadMedida}`, `Fecha: ${pedido.fecha}`, `Estado: ${pedido.estado}`].join('\n'))
   }
 
   const marcarRecibido = async (pedido) => {
@@ -136,10 +128,10 @@ export function useInventario() {
       setPedidos((prev) => prev.filter((p) => p.id !== pedido.id))
       setPedidosRecibidos((prev) => [pedidoActualizado, ...prev])
       await obtenerInventario()
-      window.alert(`Pedido ${pedido.folio} marcado como recibido. El stock se actualizó.`)
+      toast.success(`Pedido ${pedido.folio} marcado como recibido. El stock se actualizó.`)
     } catch (err) {
       const msj = typeof err?.body === 'string' ? err.body : err?.body?.mensaje || 'No se pudo marcar el pedido como recibido.'
-      window.alert(msj)
+      toast.error(typeof msj === "string" ? msj : "Ocurrió un error.")
       setCargando(false)
     }
   }
@@ -150,36 +142,36 @@ export function useInventario() {
     const stockIngresado = Number(nuevoStock)
 
     if (!nombreLimpio) {
-      window.alert('Por favor ingresa el nombre del componente.')
+      toast.warn('Por favor ingresa el nombre del componente.')
       return
     }
     if (/^\d+$/.test(nombreLimpio)) {
-      window.alert('El nombre del componente debe contener letras, no solo números.')
+      toast.warn('El nombre del componente debe contener letras, no solo números.')
       return
     }
     if (!/[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ]/.test(nombreLimpio)) {
-      window.alert('El nombre del componente debe incluir al menos una letra.')
+      toast.warn('El nombre del componente debe incluir al menos una letra.')
       return
     }
     if (isNaN(stockIngresado) || stockIngresado <= 0) {
-      window.alert('La cantidad debe ser un número entero mayor a 0.')
+      toast.warn('La cantidad debe ser un número entero mayor a 0.')
       return
     }
     if (!Number.isInteger(stockIngresado)) {
-      window.alert('La cantidad debe ser un número entero sin decimales.')
+      toast.warn('La cantidad debe ser un número entero sin decimales.')
       return
     }
 
     setCargando(true)
     try {
       const res = await api.crearComponente({ nombre: nombreLimpio, stock: stockIngresado, unidadMedida: 'pza' })
-      window.alert(`Componente '${res.nombre}' guardado exitosamente.`)
+      toast.info(`Componente '${res.nombre}' guardado exitosamente.`)
       setNuevoNombre('')
       setNuevoStock(1)
       obtenerInventario()
     } catch (err) {
       const msj = typeof err?.body === 'string' ? err.body : err?.body?.mensaje || 'Hubo un error al registrar el componente.'
-      window.alert(msj)
+      toast.error(typeof msj === "string" ? msj : "Ocurrió un error.")
       setCargando(false)
     }
   }
@@ -195,26 +187,26 @@ export function useInventario() {
     const stockIngresado = Number(componenteEditando.stock)
 
     if (!nombreLimpio) {
-      window.alert('El nombre del componente no puede estar vacío.')
+      toast.warn('El nombre del componente no puede estar vacío.')
       return
     }
     if (!/[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ]/.test(nombreLimpio)) {
-      window.alert('El nombre debe contener al menos una letra.')
+      toast.warn('El nombre debe contener al menos una letra.')
       return
     }
     if (isNaN(stockIngresado) || stockIngresado < 0) {
-      window.alert('La cantidad no puede ser negativa.')
+      toast.warn('La cantidad no puede ser negativa.')
       return
     }
 
     setCargando(true)
     try {
       await api.actualizarComponente(componenteEditando.id, { ...componenteEditando, nombre: nombreLimpio, stock: stockIngresado })
-      window.alert('Componente actualizado correctamente.')
+      toast.success('Componente actualizado correctamente.')
       setComponenteEditando(null)
       obtenerInventario()
     } catch {
-      window.alert('Hubo un error al actualizar el componente.')
+      toast.error('Hubo un error al actualizar el componente.')
       setCargando(false)
     }
   }
@@ -225,10 +217,10 @@ export function useInventario() {
     setCargando(true)
     try {
       await api.eliminarComponente(item.id)
-      window.alert(`Componente '${item.nombre}' eliminado.`)
+      toast.info(`Componente '${item.nombre}' eliminado.`)
       obtenerInventario()
     } catch {
-      window.alert('No se pudo eliminar el componente. Puede estar asociado a una receta de producción.')
+      toast.error('No se pudo eliminar el componente. Puede estar asociado a una receta de producción.')
       setCargando(false)
     }
   }

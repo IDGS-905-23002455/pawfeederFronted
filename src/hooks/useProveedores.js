@@ -1,3 +1,4 @@
+import { toast } from '../ui/toast.js'
 import { useCallback, useEffect, useState } from 'react'
 import { api } from '../api.js'
 
@@ -64,7 +65,7 @@ export function useProveedores() {
       cargarProveedores()
     } catch (err) {
       const msj = typeof err?.body === 'string' ? err.body : 'Error al guardar.'
-      window.alert(msj)
+      toast.info(msj)
     }
   }
 
@@ -87,7 +88,7 @@ export function useProveedores() {
       setEditandoItem(null)
       cargarProveedores()
     } catch {
-      window.alert('Error al actualizar.')
+      toast.info('Error al actualizar.')
     }
   }
 
@@ -97,7 +98,7 @@ export function useProveedores() {
       await api.eliminarProveedor(proveedor.id)
       cargarProveedores()
     } catch {
-      window.alert('Error al eliminar.')
+      toast.info('Error al eliminar.')
     }
   }
 

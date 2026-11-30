@@ -1,3 +1,4 @@
+import { toast } from '../ui/toast.js'
 import { useCallback, useEffect, useState } from 'react'
 import { api } from '../api.js'
 
@@ -86,7 +87,7 @@ export function useRecetas() {
       cargarRecetas(productoSeleccionado.id)
       cargarDatos()
     } catch (err) {
-      window.alert(typeof err?.body === 'string' ? err.body : 'Error al agregar componente.')
+      toast.info(typeof err?.body === 'string' ? err.body : 'Error al agregar componente.')
     }
   }
 
@@ -109,7 +110,7 @@ export function useRecetas() {
       setEditandoReceta(null)
       if (productoSeleccionado) cargarRecetas(productoSeleccionado.id)
     } catch {
-      window.alert('Error al actualizar.')
+      toast.info('Error al actualizar.')
     }
   }
 
@@ -120,7 +121,7 @@ export function useRecetas() {
       if (productoSeleccionado) cargarRecetas(productoSeleccionado.id)
       cargarDatos()
     } catch {
-      window.alert('Error al eliminar.')
+      toast.info('Error al eliminar.')
     }
   }
 

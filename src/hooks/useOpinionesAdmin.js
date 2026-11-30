@@ -1,3 +1,4 @@
+import { toast } from '../ui/toast.js'
 import { useCallback, useEffect, useState } from 'react'
 import { api } from '../api.js'
 
@@ -82,7 +83,7 @@ export function useOpinionesAdmin() {
   const guardarSeguimiento = async () => {
     if (!editando || !editando.id) return
     if (!ESTADOS_VALIDOS.includes(editEstado)) {
-      window.alert('Selecciona un estado válido.')
+      toast.info('Selecciona un estado válido.')
       return
     }
 
@@ -97,7 +98,7 @@ export function useOpinionesAdmin() {
       cancelarEdicion()
     } catch {
       setGuardando(false)
-      window.alert('No se pudo guardar el seguimiento. Revisa la conexión con la API.')
+      toast.info('No se pudo guardar el seguimiento. Revisa la conexión con la API.')
     }
   }
 
@@ -108,7 +109,7 @@ export function useOpinionesAdmin() {
       await api.eliminarOpinion(op.id)
       cargarOpiniones()
     } catch {
-      window.alert('No se pudo eliminar el comentario.')
+      toast.info('No se pudo eliminar el comentario.')
     }
   }
 

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { api } from '../api.js'
 import { useSesion } from './useSesion.js'
+import { toast } from '../ui/toast.js'
 
 const FORM_VACIO = { nombre: '', raza: '', edadAnos: '', pesoKg: '', tamano: 'mediano' }
 
@@ -104,7 +105,7 @@ export function useMascotas() {
       setListaMascotas((prev) => prev.filter((m) => m.id !== id))
       if (mascotaEnEdicionId === id) limpiarFormulario()
     } catch {
-      window.alert('No se pudo eliminar la mascota.')
+      toast.info('No se pudo eliminar la mascota.')
     }
   }
 

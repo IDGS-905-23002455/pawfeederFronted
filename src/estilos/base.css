@@ -412,3 +412,40 @@ body {
 .admin-alert.alert-ok { background: #f4fbf7; color: #166534; border-color: #bfe3d1; }
 .admin-alert.alert-error { background: #fff7f7; color: #991b1b; border-color: #f1c4c4; }
 .admin-alert.alert-warn { background: #fffaf1; color: #92400e; border-color: #f0ddb8; }
+
+/* SweetAlert2 - PawFeeder theme */
+.pf-swal-toast.swal2-popup {
+  border-radius: 1rem !important;
+  padding: 0.85rem 1rem !important;
+  box-shadow: 0 14px 36px rgba(30, 58, 92, 0.14) !important;
+  border: 1px solid rgba(30, 58, 92, 0.08);
+  font-family: inherit;
+}
+.pf-swal-toast .swal2-title.pf-swal-title {
+  font-size: 0.92rem !important;
+  font-weight: 600 !important;
+  color: var(--pf-navy, #1E3A5C) !important;
+  margin: 0 !important;
+  line-height: 1.45;
+}
+.pf-swal-toast .swal2-icon {
+  width: 1.8em !important;
+  height: 1.8em !important;
+  min-width: 1.8em !important;
+  margin: 0 0.65rem 0 0 !important;
+}
+.pf-swal-toast .swal2-icon .swal2-icon-content {
+  font-size: 1.1em !important;
+}
+.pf-swal-toast .pf-swal-progress {
+  background: rgba(44, 95, 138, 0.25) !important;
+}
+.pf-swal-toast.swal2-icon-success .pf-swal-progress { background: rgba(22, 138, 90, 0.35) !important; }
+.pf-swal-toast.swal2-icon-error .pf-swal-progress { background: rgba(220, 38, 38, 0.3) !important; }
+.pf-swal-toast.swal2-icon-warning .pf-swal-progress { background: rgba(217, 119, 6, 0.35) !important; }
+.pf-swal-toast .swal2-close {
+  color: var(--pf-muted, #5f6f81) !important;
+  font-size: 1.4rem !important;
+}
+.pf-swal-toast .swal2-close:hover { color: var(--pf-navy, #1E3A5C) !important; }
+.swal2-container { z-index: 1200 !important; }

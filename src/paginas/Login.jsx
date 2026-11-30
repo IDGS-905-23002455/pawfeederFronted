@@ -26,8 +26,8 @@ export default function Login() {
 
           <span className="pf-auth-eyebrow">BIENVENIDO DE VUELTA</span>
           <h2 className="auth-form-title mt-1">
-            Hora de alimentar
-            <br />a tu peludo
+            Hora de llenar su
+            <br />pancita de felicidad 🐾
           </h2>
           <p className="auth-form-sub mb-4">Inicia sesión para controlar tu dispensador.</p>
 

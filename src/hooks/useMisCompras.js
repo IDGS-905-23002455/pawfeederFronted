@@ -115,7 +115,7 @@ export function useMisCompras() {
 
     const compra = compraEnReview
     const opinion = {
-      nombreUsuario,
+      nombreUsuario: usuarioNombre || usuario?.nombre || 'Usuario',
       detallesMascota: `Producto: ${compra.nombreProducto}`,
       calificacion: reviewCalificacion,
       comentario,

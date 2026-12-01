@@ -32,19 +32,20 @@ export default function MisCompras() {
   return (
     <div className="pf-panel">
       <div className="admin-wrap">
-        <div className="admin-header">
-          <div>
+        <div className="pf-dashboard-hero mb-4">
+          <div className="pf-dashboard-hero-copy">
             <span className="admin-eyebrow">MIS COMPRAS</span>
-            <h2 className="admin-title">Tienda y compras de {usuarioNombre}</h2>
-            <p className="admin-subtitle">
-              Consulta tus compras realizadas y comparte tu opinión sobre el producto adquirido.
-            </p>
+            <h2 className="admin-title mb-1">Tienda y compras de {usuarioNombre}</h2>
+            <p className="admin-subtitle mb-0">Consulta tus compras realizadas y comparte tu opinión sobre el producto adquirido.</p>
+          </div>
+          <div className="pf-dashboard-hero-img d-none d-md-block" aria-hidden="true">
+            <img src="/imagenes/web-device.jpg" alt="" loading="lazy" />
           </div>
         </div>
 
         {mensajeExito && (
           <div className="admin-alert alert-ok">
-            <span>✓</span> {mensajeExito}
+            <i className="bi bi-check-circle-fill me-2" aria-hidden="true"></i>{mensajeExito}
           </div>
         )}
 
@@ -118,9 +119,11 @@ export default function MisCompras() {
           </div>
 
           {compras.length === 0 ? (
-            <p className="text-muted small mb-0">
-              Aún no tienes compras registradas. Compra un producto en la tienda para verlo aquí.
-            </p>
+            <div className="pf-empty-state">
+              <div className="pf-empty-icon"><i className="bi bi-bag"></i></div>
+              <div className="pf-empty-title">Aún no tienes compras registradas</div>
+              <p className="pf-empty-text">Compra un producto en la tienda y aquí podrás ver tu historial y dejar tu opinión.</p>
+            </div>
           ) : (
             <div className="table-responsive">
               <table className="table align-middle mb-0">

@@ -32,6 +32,13 @@ export default function Horarios() {
 
   return (
     <div className="pf-cliente-panel">
+      <div className="pf-dashboard-hero mb-4">
+        <div className="pf-dashboard-hero-copy">
+          <span className="admin-eyebrow">HORARIOS</span>
+          <h2 className="admin-title mb-1">Programa las comidas</h2>
+          <p className="admin-subtitle mb-0">Organiza rutinas de alimentación claras y fáciles de ajustar para cada mascota.</p>
+        </div>
+      </div>
       <div className="row">
         <div className="col-md-4 mb-4">
           <div className="card shadow-sm border-0 p-4 bg-light">
@@ -137,10 +144,12 @@ export default function Horarios() {
           {errorMsg && <div className="alert alert-danger border-0 shadow-sm">{errorMsg}</div>}
 
           {listaHorarios.length === 0 ? (
-            <div className="alert alert-warning border-0 shadow-sm">
-              No hay ninguna rutina programada en la base de datos todavía. ¡Crea la primera comida a la izquierda!
-            </div>
-          ) : (
+              <div className="pf-empty-state">
+                <div className="pf-empty-icon"><i className="bi bi-clock-history"></i></div>
+                <div className="pf-empty-title">Aún no hay horarios programados</div>
+                <p className="pf-empty-text">Crea la primera rutina de alimentación con el formulario de la izquierda.</p>
+              </div>
+            ) : (
             <div className="row">
               {listaHorarios.map((h) => (
                 <div className="col-md-6 mb-3" key={h.id}>

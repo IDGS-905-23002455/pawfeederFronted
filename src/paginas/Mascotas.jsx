@@ -17,6 +17,13 @@ export default function Mascotas() {
 
   return (
     <div className="pf-cliente-panel">
+      <div className="pf-dashboard-hero mb-4">
+        <div className="pf-dashboard-hero-copy">
+          <span className="admin-eyebrow">MIS MASCOTAS</span>
+          <h2 className="admin-title mb-1">Gestiona tus mascotas</h2>
+          <p className="admin-subtitle mb-0">Registra, edita y mantén actualizada la información de tus compañeros.</p>
+        </div>
+      </div>
       <div className="row">
         <div className="col-md-4 mb-4">
           <div className="card shadow-sm border-0 p-4 bg-light">

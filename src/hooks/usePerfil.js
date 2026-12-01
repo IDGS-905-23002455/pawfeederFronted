@@ -99,7 +99,7 @@ export function usePerfil() {
   }, [])
 
   const valido =
-    form.nombre !== '' && form.telefono !== '' && form.email !== '' && EMAIL.test(form.email)
+    form.nombre.trim() !== '' && form.email !== '' && EMAIL.test(form.email)
 
   const guardarPerfil = async (evento) => {
     evento.preventDefault()

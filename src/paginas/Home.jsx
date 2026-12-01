@@ -76,39 +76,99 @@ const HARDWARE = [
   { nombre: 'MQTT / HTTP', detalle: 'Protocolo IoT' },
 ]
 
+const PASOS = [
+  {
+    num: '01',
+    titulo: 'Configura el dispensador',
+    texto: 'Conecta PawFeeder a tu WiFi, registra tu mascota y define sus porciones en minutos.',
+    img: '/imagenes/demo-step-1.jpg',
+    alt: 'Persona configurando cuidado de mascota',
+  },
+  {
+    num: '02',
+    titulo: 'Programa sus comidas',
+    texto: 'Crea horarios automáticos según la rutina de tu mascota desde la app o el panel web.',
+    img: '/imagenes/demo-step-2.jpg',
+    alt: 'Perro esperando su comida',
+  },
+  {
+    num: '03',
+    titulo: 'Monitorea con tranquilidad',
+    texto: 'Revisa historial, recibe alertas y dispensa manualmente cuando lo necesites.',
+    img: '/imagenes/demo-step-3.jpg',
+    alt: 'Mascota feliz en casa',
+  },
+]
+
+const TESTIMONIOS = [
+  {
+    nombre: 'Mariana G.',
+    mascota: 'Dueña de Luna',
+    texto: 'Me da mucha tranquilidad saber que Luna come a su hora aunque yo llegue tarde del trabajo.',
+    img: '/imagenes/demo-avatar-1.jpg',
+  },
+  {
+    nombre: 'Carlos R.',
+    mascota: 'Dueño de Max',
+    texto: 'La app es muy fácil de usar. Programé los horarios en minutos y el dispensador funciona perfecto.',
+    img: '/imagenes/demo-avatar-2.jpg',
+  },
+  {
+    nombre: 'Ana P.',
+    mascota: 'Dueña de Milo',
+    texto: 'Me encanta poder ver el historial y recibir alertas. Se siente como un producto muy completo.',
+    img: '/imagenes/demo-avatar-3.jpg',
+  },
+]
+
 export default function Home() {
   return (
     <>
-      <section className="pf-hero">
-        <div className="container-xl">
+      <section className="pf-hero pf-hero-home">
+        <div className="pf-hero-bg" aria-hidden="true">
+          <img src="/imagenes/web-hero.jpg" alt="" />
+          <div className="pf-hero-overlay" />
+        </div>
+        <div className="container-xl position-relative">
           <div className="row align-items-center g-5">
             <div className="col-lg-6 order-lg-1 order-2">
-              <span className="pf-badge mb-3">Dispensador IoT con Arduino</span>
-              <h1 className="display-4 fw-black lh-sm mb-4" style={{ fontWeight: 900 }}>
+              <span className="pf-badge mb-3"><i className="bi bi-cpu me-1" />Dispensador IoT con Arduino</span>
+              <h1 className="display-4 lh-sm mb-4" style={{ fontWeight: 900, color: 'var(--pf-navy)' }}>
                 Alimenta a tu mascota
                 <br />
                 <span style={{ color: 'var(--pf-primary)' }}>desde cualquier lugar</span>
               </h1>
-              <p className="text-muted fs-5 mb-5" style={{ maxWidth: 480 }}>
+              <p className="fs-5 mb-4" style={{ maxWidth: 540, color: '#41566f' }}>
                 PawFeeder es un dispensador inteligente de croquetas controlado por IoT. Programa horarios, ajusta
-                porciones y monitorea a tu mascota en tiempo real.
+                porciones y monitorea a tu mascota en tiempo real, con una experiencia simple y confiable.
               </p>
-              <div className="d-flex flex-wrap gap-3">
+              <div className="d-flex flex-wrap gap-3 mb-4">
                 <Link to="/registro" className="btn-pf text-decoration-none">
-                  <i className="bi bi-download me-2" />
+                  <i className="bi bi-rocket-takeoff me-2" />
                   Comenzar gratis
                 </Link>
                 <Link to="/about" className="btn-pf-outline text-decoration-none">
-                  Conocer más
+                  <i className="bi bi-play-circle me-2" />Conocer el proyecto
                 </Link>
               </div>
-              <div className="d-flex gap-4 mt-5">
+              <div className="pf-hero-trust">
+                {[
+                  { icono: 'bi-shield-check', texto: 'Seguro y confiable' },
+                  { icono: 'bi-wifi', texto: 'Conectado por WiFi' },
+                  { icono: 'bi-heart', texto: 'Pensado para tu mascota' },
+                ].map((item) => (
+                  <span key={item.texto} className="pf-trust-pill">
+                    <i className={`bi ${item.icono}`} /> {item.texto}
+                  </span>
+                ))}
+              </div>
+              <div className="d-flex gap-4 mt-5 flex-wrap">
                 {[
                   { valor: '500+', texto: 'Mascotas felices' },
                   { valor: '99%', texto: 'Precisión en porciones' },
                   { valor: '24/7', texto: 'Monitoreo continuo' },
                 ].map(({ valor, texto }) => (
-                  <div key={texto}>
+                  <div key={texto} className="pf-stat-mini">
                     <div className="fw-bold fs-4" style={{ color: 'var(--pf-primary)' }}>{valor}</div>
                     <div className="text-muted small">{texto}</div>
                   </div>
@@ -117,7 +177,16 @@ export default function Home() {
             </div>
 
             <div className="col-lg-6 order-lg-2 order-1">
-              <MockupApp />
+              <div className="pf-hero-visual">
+                <MockupApp />
+                <div className="pf-floating-card pf-floating-card-left d-none d-md-flex">
+                  <img src="/imagenes/demo-pets.jpg" alt="Perros felices" />
+                  <div>
+                    <div className="fw-bold small" style={{ color: 'var(--pf-navy)' }}>Mascotas felices</div>
+                    <div className="text-muted" style={{ fontSize: '0.72rem' }}>Alimentación a tiempo</div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -139,6 +208,36 @@ export default function Home() {
                   <div className="pf-icon">{icono}</div>
                   <h5 className="fw-bold mb-2">{titulo}</h5>
                   <p className="text-muted small mb-0">{texto}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="pf-section pf-home-steps">
+        <div className="container-xl">
+          <div className="row align-items-end mb-5 g-3">
+            <div className="col-lg-7">
+              <div className="pf-section-label">Cómo funciona</div>
+              <h2 className="fw-bold fs-1 mb-0">Tan fácil como configurar, programar y confiar</h2>
+            </div>
+            <div className="col-lg-5">
+              <p className="text-muted mb-0">Una experiencia pensada para que cualquier persona pueda cuidar la alimentación de su mascota sin complicaciones.</p>
+            </div>
+          </div>
+          <div className="row g-4">
+            {PASOS.map((paso) => (
+              <div className="col-md-4" key={paso.num}>
+                <div className="pf-step-card h-100">
+                  <div className="pf-step-img-wrap">
+                    <img src={paso.img} alt={paso.alt} className="pf-step-img" loading="lazy" />
+                    <span className="pf-step-num">{paso.num}</span>
+                  </div>
+                  <div className="p-4">
+                    <h5 className="fw-bold mb-2" style={{ color: 'var(--pf-navy)' }}>{paso.titulo}</h5>
+                    <p className="text-muted small mb-0">{paso.texto}</p>
+                  </div>
                 </div>
               </div>
             ))}
@@ -178,33 +277,29 @@ export default function Home() {
         </div>
       </section>
 
-      <section
-        id="download"
-        style={{
-          background: 'linear-gradient(135deg,#1E3A5C,#2C5F8A)',
-          padding: '5rem 0',
-          color: '#fff',
-        }}
-      >
-        <div className="container-xl text-center">
-          <img
-            src="/imagenes/pawfeeder-mark-192.png"
-            alt="PawFeeder"
-            style={{ height: '4rem', marginBottom: '1.5rem', filter: 'brightness(0) invert(1)' }}
-          />
-          <h2 className="fw-bold fs-1 mb-3">¿Listo para empezar?</h2>
-          <p className="mb-5 opacity-75 fs-5 mx-auto" style={{ maxWidth: 460 }}>
-            Crea tu cuenta gratis, descarga la aplicación y comienza a programar las comidas de tu mascota hoy mismo.
-          </p>
-          <div className="d-flex justify-content-center flex-wrap gap-3">
-            <Link
-              to="/registro"
-              className="text-decoration-none px-5 py-3 fw-semibold rounded-pill"
-              style={{ background: 'var(--pf-amber)', color: '#1E3A5C' }}
-            >
-              <i className="bi bi-person-plus me-2" />
-              Crear cuenta
-            </Link>
+      <section id="download" className="pf-cta-section">
+        <div className="container-xl">
+          <div className="pf-cta-card">
+            <div className="row align-items-center g-4">
+              <div className="col-lg-7">
+                <span className="pf-badge mb-3" style={{ background: 'rgba(255,255,255,0.14)', color: '#fff' }}>Empieza hoy</span>
+                <h2 className="fw-bold display-6 mb-3 text-white">¿Listo para darle a tu mascota una rutina más inteligente?</h2>
+                <p className="mb-4 text-white-50 fs-5" style={{ maxWidth: 560 }}>
+                  Crea tu cuenta gratis, registra a tu mascota y comienza a programar sus comidas con PawFeeder.
+                </p>
+                <div className="d-flex flex-wrap gap-3">
+                  <Link to="/registro" className="text-decoration-none px-4 py-3 fw-semibold rounded-pill" style={{ background: 'var(--pf-amber)', color: '#1E3A5C' }}>
+                    <i className="bi bi-person-plus me-2" />Crear cuenta gratis
+                  </Link>
+                  <Link to="/contacto" className="text-decoration-none px-4 py-3 fw-semibold rounded-pill" style={{ border: '1.5px solid rgba(255,255,255,0.35)', color: '#fff' }}>
+                    Contactar
+                  </Link>
+                </div>
+              </div>
+              <div className="col-lg-5 d-none d-lg-block">
+                <img src="/imagenes/hola.jpg" alt="Perro feliz" className="pf-cta-img" loading="lazy" />
+              </div>
+            </div>
           </div>
         </div>
       </section>

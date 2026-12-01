@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { api } from '../api.js'
+import { confirmar } from '../ui/toast.js'
 
 export function useAdminUsuarios() {
   const [usuarios, setUsuarios] = useState([])
@@ -59,7 +60,12 @@ export function useAdminUsuarios() {
     setUsuarios((prev) => prev.map((u) => (u.id === id ? { ...u, actuando: valor } : u)))
 
   const verificar = async (user) => {
-    if (!window.confirm(`¿Verificar la cuenta de ${user.nombre}?`)) return
+    if (!(await confirmar({
+      titulo: 'Verificar cuenta',
+      texto: `¿Verificar la cuenta de ${user.nombre}?`,
+      confirmText: 'Sí, verificar',
+      icon: 'question',
+    }))) return
     marcarActuando(user.id, true)
     try {
       const resp = await api.verificarCuenta(user.id)
@@ -74,7 +80,12 @@ export function useAdminUsuarios() {
   const cambiarRol = async (user) => {
     const esAdmin = user.rol === 'admin'
     const accion = esAdmin ? 'quitar los privilegios de administrador' : 'convertir en administrador'
-    if (!window.confirm(`¿Seguro que deseas ${accion} a ${user.nombre}?`)) return
+    if (!(await confirmar({
+      titulo: 'Cambiar rol',
+      texto: `¿Seguro que deseas ${accion} a ${user.nombre}?`,
+      confirmText: 'Sí, cambiar',
+      icon: 'warning',
+    }))) return
 
     const nuevoRol = esAdmin ? 'cliente' : 'admin'
     marcarActuando(user.id, true)
@@ -93,7 +104,12 @@ export function useAdminUsuarios() {
   const darDeBaja = async (user) => {
     const nuevoEstado = user.estado !== 'Activo'
     const accion = nuevoEstado ? 'activar' : 'suspender'
-    if (!window.confirm(`¿Deseas ${accion} la cuenta de ${user.nombre}?`)) return
+    if (!(await confirmar({
+      titulo: nuevoEstado ? 'Activar cuenta' : 'Suspender cuenta',
+      texto: `¿Deseas ${accion} la cuenta de ${user.nombre}?`,
+      confirmText: nuevoEstado ? 'Sí, activar' : 'Sí, suspender',
+      icon: 'warning',
+    }))) return
 
     marcarActuando(user.id, true)
     try {

@@ -25,7 +25,7 @@ export function Cotizador() {
   }
 
   return (
-    <section style={{ padding: '5rem 0', background: 'linear-gradient(180deg,#fff 0%,#F5F0E8 100%)' }}>
+    <section className="pf-cotizador">
       <div className="container-xl">
         <div className="text-center mx-auto mb-5" style={{ maxWidth: 680 }}>
           <div
@@ -56,7 +56,7 @@ export function Cotizador() {
 
         <div className="row g-4 align-items-stretch">
           <div className="col-lg-7">
-            <div className="bg-white h-100" style={{ border: '1px solid rgba(30,58,92,.08)', borderRadius: 24, padding: '2rem', boxShadow: '0 12px 40px rgba(30,58,92,.06)' }}>
+            <div className="pf-cotiza-card h-100" style={{ border: '1px solid rgba(30,58,92,.08)', borderRadius: 24, padding: '2rem', boxShadow: '0 12px 40px rgba(30,58,92,.06)' }}>
               <div className="d-flex align-items-center gap-3 pb-4 mb-4" style={{ borderBottom: '1px solid rgba(30,58,92,.08)' }}>
                 <span style={{ width: 48, height: 48, borderRadius: 14, background: '#EAF2FA', color: '#2C5F8A', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.25rem' }}>
                   <i className="bi bi-sliders2" />
@@ -143,7 +143,7 @@ export function Cotizador() {
           </div>
 
           <div className="col-lg-5">
-            <div className="bg-white h-100 d-flex flex-column position-relative overflow-hidden" style={{ border: '1px solid rgba(30,58,92,.08)', borderRadius: 24, padding: '2rem', boxShadow: '0 12px 40px rgba(30,58,92,.06)' }}>
+            <div className="pf-cotiza-card h-100 d-flex flex-column position-relative overflow-hidden" style={{ border: '1px solid rgba(30,58,92,.08)', borderRadius: 24, padding: '2rem', boxShadow: '0 12px 40px rgba(30,58,92,.06)' }}>
               <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 5, background: 'linear-gradient(90deg,#2C5F8A,#E8A838)' }} />
               <div className="pb-4 mb-4" style={{ borderBottom: '1px dashed rgba(30,58,92,.15)' }}>
                 <div style={{ display: 'inline-flex', alignItems: 'center', fontSize: '.72rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '.06em', color: '#25517A', background: '#EAF2FA', padding: '.35rem .75rem', borderRadius: 999, marginBottom: '.9rem' }}>

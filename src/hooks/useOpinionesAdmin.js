@@ -1,4 +1,4 @@
-import { toast } from '../ui/toast.js'
+import { toast, confirmar } from '../ui/toast.js'
 import { useCallback, useEffect, useState } from 'react'
 import { api } from '../api.js'
 
@@ -104,7 +104,12 @@ export function useOpinionesAdmin() {
 
   const eliminar = async (op) => {
     if (!op.id) return
-    if (!window.confirm(`¿Eliminar el comentario de ${op.nombreUsuario}? Esta acción no se puede deshacer.`)) return
+    if (!(await confirmar({
+      titulo: 'Eliminar comentario',
+      texto: `¿Eliminar el comentario de ${op.nombreUsuario}? Esta acción no se puede deshacer.`,
+      confirmText: 'Sí, eliminar',
+      icon: 'warning',
+    }))) return
     try {
       await api.eliminarOpinion(op.id)
       cargarOpiniones()

@@ -1,4 +1,4 @@
-import { toast } from '../ui/toast.js'
+import { toast, confirmar } from '../ui/toast.js'
 import { useCallback, useEffect, useState } from 'react'
 import { api } from '../api.js'
 
@@ -93,7 +93,12 @@ export function useProveedores() {
   }
 
   const eliminar = async (proveedor) => {
-    if (!window.confirm(`¿Eliminar proveedor '${proveedor.nombre}'?`)) return
+    if (!(await confirmar({
+      titulo: 'Eliminar proveedor',
+      texto: `¿Eliminar proveedor '${proveedor.nombre}'?`,
+      confirmText: 'Sí, eliminar',
+      icon: 'warning',
+    }))) return
     try {
       await api.eliminarProveedor(proveedor.id)
       cargarProveedores()

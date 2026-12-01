@@ -1,7 +1,7 @@
 ﻿/* Manual - layout */
 .pf-manual-page {
   padding: 3rem 0 4rem;
-  background: #fff;
+  background: var(--pf-bg, #F5F0E8);
 }
 
 .pf-manual-layout {

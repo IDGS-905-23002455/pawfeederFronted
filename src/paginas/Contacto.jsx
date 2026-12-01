@@ -3,6 +3,32 @@ import { EncabezadoPagina } from '../componentes/EncabezadoPagina.jsx'
 import { ASUNTOS, CORREO_SOPORTE } from '../datos/contacto.js'
 import { useContacto } from '../hooks/useContacto.js'
 
+const CANALES = [
+  {
+    icono: 'bi bi-envelope',
+    titulo: 'Correo electrónico',
+    texto: 'Respuesta en menos de 24 horas.',
+    enlace: `mailto:${CORREO_SOPORTE}`,
+    etiqueta: CORREO_SOPORTE,
+  },
+  {
+    icono: 'bi bi-github',
+    titulo: 'GitHub',
+    texto: 'Reporta bugs o contribuye al proyecto.',
+    enlace: 'https://github.com/pawfeeder',
+    etiqueta: 'github.com/pawfeeder',
+    externo: true,
+  },
+  {
+    icono: 'bi bi-journal-text',
+    titulo: 'Manual de uso',
+    texto: 'Antes de escribirnos, revisa la documentación.',
+    enlace: '/manual',
+    etiqueta: 'Ver manual',
+    interna: true,
+  },
+]
+
 export default function Contacto() {
   const { form, cambiar, enviar } = useContacto()
 
@@ -12,65 +38,76 @@ export default function Contacto() {
         etiqueta="Soporte"
         titulo="Contáctanos"
         descripcion="¿Tienes dudas, sugerencias o encontraste un problema? Escríbenos y te responderemos a la brevedad."
-        ancho={540}
+        ancho={560}
       />
 
-      <section className="pf-section">
+      <section className="pf-section pf-contact-section">
         <div className="container-xl">
-          <div className="row g-5">
+          <div className="row g-4">
             <div className="col-lg-5">
-              <div className="d-flex flex-column gap-4">
-                <div className="pf-card d-flex gap-4 align-items-start">
-                  <div className="pf-icon flex-shrink-0">📧</div>
-                  <div>
-                    <h6 className="fw-bold mb-1">Correo electrónico</h6>
-                    <p className="text-muted small mb-0">Respuesta en menos de 24 horas.</p>
-                    <a
-                      href={`mailto:${CORREO_SOPORTE}`}
-                      className="text-decoration-none"
-                      style={{ color: 'var(--pf-primary)' }}
-                    >
-                      {CORREO_SOPORTE}
-                    </a>
-                  </div>
-                </div>
+              <div className="pf-contact-intro mb-4">
+                <span className="pf-section-label">Canales de atención</span>
+                <h2 className="fw-bold mb-2">Estamos para ayudarte</h2>
+                <p className="text-muted mb-0">Elige el canal que te resulte más cómodo.</p>
+              </div>
 
-                <div className="pf-card d-flex gap-4 align-items-start">
-                  <div className="pf-icon flex-shrink-0">🐙</div>
-                  <div>
-                    <h6 className="fw-bold mb-1">GitHub</h6>
-                    <p className="text-muted small mb-0">Reporta bugs o contribuye al proyecto.</p>
-                    <a
-                      href="https://github.com/pawfeeder"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-decoration-none"
-                      style={{ color: 'var(--pf-primary)' }}
-                    >
-                      github.com/pawfeeder
-                    </a>
-                  </div>
+              <div className="pf-contact-photo mb-4">
+                <img src="/imagenes/demo-cta-dog.jpg" alt="Mascota feliz" loading="lazy" />
+                <div className="pf-contact-photo-copy">
+                  <span>Soporte PawFeeder</span>
+                  <strong>Tu mascota merece quedarse tranquila.</strong>
                 </div>
+              </div>
 
-                <div className="pf-card d-flex gap-4 align-items-start">
-                  <div className="pf-icon flex-shrink-0">📖</div>
-                  <div>
-                    <h6 className="fw-bold mb-1">Manual de uso</h6>
-                    <p className="text-muted small mb-0">Antes de escribirnos, revisa la documentación.</p>
-                    <Link to="/manual" className="text-decoration-none" style={{ color: 'var(--pf-primary)' }}>
-                      Ver manual
-                    </Link>
-                  </div>
-                </div>
+              <div className="pf-contact-channels">
+                {CANALES.map((canal) => {
+                  const contenido = (
+                    <>
+                      <span className="pf-icon flex-shrink-0"><i className={`bi ${canal.icono}`} /></span>
+                      <span className="pf-contact-channel-copy">
+                        <strong className="d-block">{canal.titulo}</strong>
+                        <small className="d-block text-muted">{canal.texto}</small>
+                        <span className="pf-contact-channel-link">{canal.etiqueta}</span>
+                      </span>
+                    </>
+                  )
+
+                  return (
+                    <div className="pf-card pf-contact-channel" key={canal.titulo}>
+                      {canal.interna ? (
+                        <Link to={canal.enlace} className="pf-contact-channel-link-wrap">
+                          {contenido}
+                        </Link>
+                      ) : (
+                        <a
+                          href={canal.enlace}
+                          className="pf-contact-channel-link-wrap"
+                          {...(canal.externo ? { target: '_blank', rel: 'noreferrer' } : {})}
+                        >
+                          {contenido}
+                        </a>
+                      )}
+                    </div>
+                  )
+                })}
               </div>
             </div>
 
             <div className="col-lg-7">
-              <div className="pf-card">
-                <h4 className="fw-bold mb-4">Envíanos un mensaje</h4>
-                <p className="text-muted small mb-3">
-                  Al enviar se abrirá tu aplicación de correo con el mensaje ya redactado.
-                </p>
+              <div className="pf-card pf-contact-form-card">
+                <div className="pf-contact-form-head mb-4">
+                  <span className="pf-icon"><i className="bi bi-send" /></span>
+                  <div>
+                    <span className="pf-section-label">Formulario</span>
+                    <h4 className="fw-bold mb-1">Envíanos un mensaje</h4>
+                    <p className="text-muted small mb-0">Cuéntanos en qué podemos ayudarte.</p>
+                  </div>
+                </div>
+
+                <div className="pf-contact-hint mb-4">
+                  <i className="bi bi-info-circle" />
+                  <span>Al enviar se abrirá tu aplicación de correo con el mensaje ya redactado.</span>
+                </div>
 
                 <form onSubmit={enviar}>
                   <div className="row g-3">
@@ -129,7 +166,7 @@ export default function Contacto() {
                       />
                     </div>
                     <div className="col-12">
-                      <button type="submit" className="btn-pf w-100 py-3">
+                      <button type="submit" className="btn-pf pf-contact-submit w-100">
                         <i className="bi bi-send me-2" />
                         Enviar mensaje
                       </button>

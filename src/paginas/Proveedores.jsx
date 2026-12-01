@@ -97,10 +97,11 @@ export default function Proveedores() {
   return (
     <div className="pf-inventario-panel">
       <div className="prov-container">
-        <div className="header-section">
-          <div>
-            <span className="sub-tag">MÓDULO DE COMPRAS</span>
-            <h2>Proveedores</h2>
+        <div className="pf-dashboard-hero mb-4">
+          <div className="pf-dashboard-hero-copy">
+            <span className="admin-eyebrow">MÓDULO DE PROVEEDOR</span>
+            <h2 className="admin-title mb-1">Proveedores</h2>
+            <p className="admin-subtitle mb-0">Gestiona tus proveedores y mantén la información de contacto organizada.</p>
           </div>
           <button className="btn-add" onClick={alternarFormulario} disabled={cargando}>
             {mostrandoFormulario ? 'Cancelar' : '+ Nuevo Proveedor'}
@@ -130,58 +131,64 @@ export default function Proveedores() {
             <h5>Proveedores Registrados ({proveedores.length})</h5>
           </div>
           <div className="card-body-custom p-0">
-            <table className="custom-table">
-              <thead>
-                <tr>
-                  <th>Nombre</th>
-                  <th>Contacto</th>
-                  <th>Teléfono</th>
-                  <th>Correo</th>
-                  <th>Dirección</th>
-                  <th className="text-center">Estado</th>
-                  <th className="text-center">Acciones</th>
-                </tr>
-              </thead>
-              <tbody>
-                {proveedores.map((p) => (
-                  <tr key={p.id}>
-                    <td className="fw-bold text-dark">{p.nombre}</td>
-                    <td>{p.contacto || '-'}</td>
-                    <td>{p.telefono || '-'}</td>
-                    <td>{p.correo || '-'}</td>
-                    <td>{p.direccion || '-'}</td>
-                    <td className="text-center">
-                      <span className={`badge-estado ${p.activo ? 'estado-terminado' : 'estado-pendiente'}`}>
-                        {p.activo ? 'Activo' : 'Inactivo'}
-                      </span>
-                    </td>
-                    <td className="text-center">
-                      <div className="actions-wrapper">
-                        <button className="btn-action-outline btn-edit-outline" onClick={() => iniciarEdicion(p)}>
-                          Editar
-                        </button>
-                        <button className="btn-action-outline btn-delete-outline" onClick={() => eliminar(p)}>
-                          Eliminar
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-                {proveedores.length === 0 && (
+            <div className="pf-table-wrap">
+              <table className="custom-table">
+                <thead>
                   <tr>
-                    <td colSpan="7" className="text-center py-4 text-muted">
-                      No hay proveedores registrados
-                    </td>
+                    <th>Nombre</th>
+                    <th>Contacto</th>
+                    <th>Teléfono</th>
+                    <th>Correo</th>
+                    <th>Dirección</th>
+                    <th className="text-center">Estado</th>
+                    <th className="text-center">Acciones</th>
                   </tr>
-                )}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {proveedores.map((p) => (
+                    <tr key={p.id}>
+                      <td className="fw-bold text-dark">{p.nombre}</td>
+                      <td>{p.contacto || '-'}</td>
+                      <td>{p.telefono || '-'}</td>
+                      <td>{p.correo || '-'}</td>
+                      <td>{p.direccion || '-'}</td>
+                      <td className="text-center">
+                        <span className={`badge-estado ${p.activo ? 'estado-terminado' : 'estado-pendiente'}`}>
+                          {p.activo ? 'Activo' : 'Inactivo'}
+                        </span>
+                      </td>
+                      <td className="text-center">
+                        <div className="actions-wrapper">
+                          <button className="btn-action-outline btn-edit-outline" onClick={() => iniciarEdicion(p)}>
+                            Editar
+                          </button>
+                          <button className="btn-action-outline btn-delete-outline" onClick={() => eliminar(p)}>
+                            Eliminar
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                  {proveedores.length === 0 && (
+                    <tr>
+                      <td colSpan="7" className="py-4">
+                        <div className="pf-empty-state">
+                          <div className="pf-empty-icon"><i className="bi bi-truck"></i></div>
+                          <div className="pf-empty-title">No hay proveedores registrados</div>
+                          <p className="pf-empty-text">Agrega un proveedor para gestionar tus pedidos de componentes.</p>
+                        </div>
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
 
         {editandoItem && (
-          <div className="custom-card">
-            <div className="card-header-custom" style={{ backgroundColor: '#f59e0b' }}>
+          <div className="custom-card edit-card">
+            <div className="card-header-custom">
               <h5>Editar: {editandoItem.nombre}</h5>
             </div>
             <div className="card-body-custom">

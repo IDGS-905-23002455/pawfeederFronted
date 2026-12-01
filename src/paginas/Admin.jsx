@@ -20,11 +20,11 @@ export default function Admin() {
       <div className="admin-wrap">
         {mensaje && <PanelAlerta tipo={tipoMensaje === 'ok' ? 'ok' : 'error'}>{mensaje}</PanelAlerta>}
 
-        <div className="admin-header">
-          <div>
+        <div className="pf-dashboard-hero mb-4">
+          <div className="pf-dashboard-hero-copy">
             <span className="admin-eyebrow">PANEL DE CONTROL</span>
-            <h2 className="admin-title">Consola de Administración</h2>
-            <p className="admin-subtitle">Gestiona usuarios, verificaciones y hardware de PawFeeder</p>
+            <h2 className="admin-title mb-1">Consola de Administración</h2>
+            <p className="admin-subtitle mb-0">Gestiona usuarios, verificaciones y hardware de PawFeeder</p>
           </div>
           <button className="btn btn-outline btn-sm" onClick={cargarUsuarios} disabled={cargando}>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: 4 }}><path d="M21 12a9 9 0 1 1-2.6-6.4" /><path d="M21 3v6h-6" /></svg>
@@ -127,7 +127,13 @@ export default function Admin() {
 
                     {usuarios.length === 0 && (
                       <tr>
-                        <td colSpan="7" className="text-center text-muted py-4">No hay usuarios registrados</td>
+                        <td colSpan="7" className="py-4">
+                          <div className="pf-empty-state">
+                            <div className="pf-empty-icon"><i className="bi bi-people"></i></div>
+                            <div className="pf-empty-title">No hay usuarios registrados</div>
+                            <p className="pf-empty-text">Cuando se registren usuarios, aparecerán aquí.</p>
+                          </div>
+                        </td>
                       </tr>
                     )}
                   </>

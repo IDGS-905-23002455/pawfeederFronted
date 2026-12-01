@@ -25,11 +25,14 @@ export default function DashboardCliente() {
       <div className="admin-wrap">
         {error && <PanelAlerta tipo="error">{mensajeError}</PanelAlerta>}
 
-        <div className="admin-header">
-          <div>
+        <div className="pf-dashboard-hero mb-4">
+          <div className="pf-dashboard-hero-copy">
             <span className="admin-eyebrow">RESUMEN</span>
-            <h2 className="admin-title">Hola, {usuarioNombre}</h2>
-            <p className="admin-subtitle">Así va tu PawFeeder hoy</p>
+            <h2 className="admin-title mb-1">Hola, {usuarioNombre}</h2>
+            <p className="admin-subtitle mb-0">Así va tu PawFeeder hoy. Revisa tus mascotas, horarios y actividad reciente desde un solo lugar.</p>
+          </div>
+          <div className="pf-dashboard-hero-img d-none d-md-block" aria-hidden="true">
+            <img src="/imagenes/demo-dashboard-dog.jpg" alt="" loading="lazy" />
           </div>
         </div>
 
@@ -105,7 +108,11 @@ export default function DashboardCliente() {
                 <span className="text-muted small">{formatearNumero(comida.semanaGramos)} g en total</span>
               </div>
               {comida7Dias.length === 0 ? (
-                <p className="text-muted small mb-0">Aún no hay dispensaciones esta semana.</p>
+                <div className="pf-empty-state py-4">
+                  <div className="pf-empty-icon"><i className="bi bi-bar-chart"></i></div>
+                  <div className="pf-empty-title">Aún no hay dispensaciones</div>
+                  <p className="pf-empty-text">Cuando se registren dispensaciones esta semana, verás aquí el resumen.</p>
+                </div>
               ) : (
                 <div className="bars-week">
                   {comida7Dias.map((d) => (
@@ -130,7 +137,11 @@ export default function DashboardCliente() {
                 <div className="admin-card h-100">
                   <h5 className="fw-bold" style={{ color: 'var(--pf-navy)' }}>Mis mascotas</h5>
                   {mascotas.lista.length === 0 ? (
-                    <p className="text-muted small mt-2 mb-0">Aún no has registrado mascotas.</p>
+                    <div className="pf-empty-state py-4 mt-2">
+                      <div className="pf-empty-icon"><i className="bi bi-heart"></i></div>
+                      <div className="pf-empty-title">Sin mascotas registradas</div>
+                      <p className="pf-empty-text">Agrega tu primera mascota para comenzar.</p>
+                    </div>
                   ) : (
                     <ul className="list-group list-group-flush mt-2">
                       {mascotas.lista.map((m) => (
@@ -154,7 +165,11 @@ export default function DashboardCliente() {
                 <div className="admin-card h-100">
                   <h5 className="fw-bold" style={{ color: 'var(--pf-navy)' }}>Próximos horarios</h5>
                   {horarios.lista.length === 0 ? (
-                    <p className="text-muted small mt-2 mb-0">Aún no tienes horarios configurados.</p>
+                    <div className="pf-empty-state py-4 mt-2">
+                      <div className="pf-empty-icon"><i className="bi bi-clock"></i></div>
+                      <div className="pf-empty-title">Sin horarios configurados</div>
+                      <p className="pf-empty-text">Programa horarios para automatizar la alimentación.</p>
+                    </div>
                   ) : (
                     <ul className="list-group list-group-flush mt-2">
                       {horarios.lista.slice(0, 5).map((h) => (

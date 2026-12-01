@@ -1,4 +1,4 @@
-import { toast } from '../ui/toast.js'
+import { toast, confirmar } from '../ui/toast.js'
 import { useCallback, useEffect, useState } from 'react'
 import { api } from '../api.js'
 
@@ -12,6 +12,8 @@ export function useRecetas() {
   const [nuevaCantidad, setNuevaCantidad] = useState(1)
   const [editandoReceta, setEditandoReceta] = useState(null)
   const [mensajeError, setMensajeError] = useState('')
+  const [mostrandoNuevoProducto, setMostrandoNuevoProducto] = useState(false)
+  const [nuevoProductoNombre, setNuevoProductoNombre] = useState('')
 
   const cargarProductos = useCallback(async () => {
     try {
@@ -61,6 +63,29 @@ export function useRecetas() {
     setMostrandoFormulario((prev) => !prev)
     setNuevoComponenteId(0)
     setNuevaCantidad(1)
+  }
+
+  const alternarNuevoProducto = () => {
+    setMostrandoNuevoProducto((prev) => !prev)
+    setNuevoProductoNombre('')
+  }
+
+  const registrarProducto = async (evento) => {
+    evento.preventDefault()
+    const nombre = nuevoProductoNombre?.trim()
+    if (!nombre) {
+      toast.info('Ingresa un nombre para la nueva receta.')
+      return
+    }
+    try {
+      await api.crearProducto({ nombre, stock: 0 })
+      setNuevoProductoNombre('')
+      setMostrandoNuevoProducto(false)
+      await cargarDatos()
+      toast.success('Receta creada correctamente.')
+    } catch (err) {
+      toast.error(typeof err?.body === 'string' ? err.body : 'Error al crear la receta.')
+    }
   }
 
   const componentesDisponibles = (() => {
@@ -115,7 +140,12 @@ export function useRecetas() {
   }
 
   const eliminar = async (item) => {
-    if (!window.confirm(`¿Eliminar '${item.componenteNombre}' de la receta?`)) return
+    if (!(await confirmar({
+      titulo: 'Eliminar componente de receta',
+      texto: `¿Eliminar '${item.componenteNombre}' de la receta?`,
+      confirmText: 'Sí, eliminar',
+      icon: 'warning',
+    }))) return
     try {
       await api.eliminarReceta(item.id)
       if (productoSeleccionado) cargarRecetas(productoSeleccionado.id)
@@ -138,9 +168,14 @@ export function useRecetas() {
     editandoReceta,
     setEditandoReceta,
     mensajeError,
+    mostrandoNuevoProducto,
+    nuevoProductoNombre,
+    setNuevoProductoNombre,
     componentesDisponibles,
     seleccionarProducto,
     alternarFormulario,
+    alternarNuevoProducto,
+    registrarProducto,
     agregarComponente,
     iniciarEdicion,
     guardarEdicion,

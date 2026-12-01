@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { api } from '../api.js'
 import { useSesion } from './useSesion.js'
-import { toast } from '../ui/toast.js'
+import { toast, confirmar } from '../ui/toast.js'
 
 const FORM_VACIO = { nombre: '', raza: '', edadAnos: '', pesoKg: '', tamano: 'mediano' }
 
@@ -99,7 +99,12 @@ export function useMascotas() {
   }
 
   const eliminarMascota = async (id) => {
-    if (!window.confirm('¿Estás segura de que deseas eliminar esta mascota de PawFeeder?')) return
+    if (!(await confirmar({
+      titulo: 'Eliminar mascota',
+      texto: '¿Estás segura de que deseas eliminar esta mascota de PawFeeder?',
+      confirmText: 'Sí, eliminar',
+      icon: 'warning',
+    }))) return
     try {
       await api.eliminarMascota(id)
       setListaMascotas((prev) => prev.filter((m) => m.id !== id))

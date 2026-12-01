@@ -43,3 +43,32 @@ export const toast = {
   info(mensaje, duracion) { return this.show('info', mensaje, duracion) },
   warn(mensaje, duracion) { return this.show('warn', mensaje, duracion) },
 }
+
+export async function confirmar({
+  titulo = '¿Estás seguro?',
+  texto = '',
+  confirmText = 'Sí, continuar',
+  cancelText = 'Cancelar',
+  icon = 'question',
+}) {
+  const res = await Swal.fire({
+    title: titulo,
+    text: texto || undefined,
+    icon,
+    showCancelButton: true,
+    confirmButtonText: confirmText,
+    cancelButtonText: cancelText,
+    reverseButtons: true,
+    focusCancel: true,
+    customClass: {
+      popup: 'pf-swal-confirm',
+      title: 'pf-swal-confirm-title',
+      htmlContainer: 'pf-swal-confirm-text',
+      confirmButton: 'pf-swal-btn-confirm',
+      cancelButton: 'pf-swal-btn-cancel',
+      actions: 'pf-swal-actions',
+    },
+    buttonsStyling: false,
+  })
+  return res.isConfirmed
+}

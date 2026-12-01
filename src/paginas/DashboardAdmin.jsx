@@ -29,13 +29,15 @@ export default function DashboardAdmin() {
       <div className="admin-wrap">
         {error && <PanelAlerta tipo="error">{mensajeError}</PanelAlerta>}
 
-        <div className="admin-header">
-          <div>
+        <div className="pf-dashboard-hero mb-4">
+          <div className="pf-dashboard-hero-copy">
             <span className="admin-eyebrow">PANEL ADMINISTRADOR</span>
-            <h2 className="admin-title">Dashboard general</h2>
-            <p className="admin-subtitle">Resumen global de usuarios, inventario y ventas</p>
+            <h2 className="admin-title mb-1">Dashboard general</h2>
+            <p className="admin-subtitle mb-0">Resumen global de usuarios, inventario y ventas en un solo lugar.</p>
           </div>
-          <Link className="btn btn-pf-primary" to="/admin">Gestionar usuarios</Link>
+          <div className="d-flex align-items-center gap-2">
+            <Link className="btn btn-pf-primary" to="/admin">Gestionar usuarios</Link>
+          </div>
         </div>
 
         {cargando ? (
@@ -285,7 +287,11 @@ export default function DashboardAdmin() {
                 />
               </div>
               {sesionesFiltradas.length === 0 ? (
-                <p className="text-muted small mt-2 mb-0">No hay coincidencias.</p>
+                <div className="pf-empty-state py-4 mt-2">
+                  <div className="pf-empty-icon"><i className="bi bi-search"></i></div>
+                  <div className="pf-empty-title">No hay coincidencias</div>
+                  <p className="pf-empty-text">Prueba con otro filtro o término de búsqueda.</p>
+                </div>
               ) : (
                 <div className="table-responsive mt-2">
                   <table className="admin-table">

@@ -1,10 +1,4 @@
-/* ───────────────────────────────────────────────────────────
-   Paneles PawFeeder (React)
-   Todo el CSS va scopeado por wrapper para no pisar Bootstrap.
-   ─────────────────────────────────────────────────────────── */
-
-/* ═══════════════ Paneles con cabecera estilo admin ═══════════════ */
-.pf-panel .admin-wrap {
+﻿.pf-panel .admin-wrap {
   max-width: 1200px;
   margin: 0 auto;
   animation: fadeUp 0.45s ease both;
@@ -46,14 +40,15 @@
 }
 
 .pf-panel .stat-card {
-  background: #fff;
-  border: 1px solid var(--pf-border);
-  border-radius: 1.1rem;
-  padding: 1.1rem 1.25rem;
+  background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+  border: 1px solid rgba(44, 95, 138, 0.08);
+  border-radius: 1.15rem;
+  padding: 1.15rem 1.25rem;
   display: flex;
   align-items: center;
   gap: 0.9rem;
-  box-shadow: 0 2px 10px rgba(30, 58, 92, 0.05);
+  box-shadow: 0 8px 24px rgba(30, 58, 92, 0.04);
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .pf-panel .stat-icon {
@@ -86,10 +81,10 @@
 
 .pf-panel .admin-card {
   background: #fff;
-  border: 1px solid var(--pf-border);
-  border-radius: 1.1rem;
-  padding: 1.25rem;
-  box-shadow: 0 2px 10px rgba(30, 58, 92, 0.05);
+  border: 1px solid rgba(44, 95, 138, 0.08);
+  border-radius: 1.25rem;
+  padding: 1.35rem;
+  box-shadow: 0 10px 28px rgba(30, 58, 92, 0.04);
 }
 
 .pf-panel .admin-table {
@@ -133,7 +128,7 @@
   color: var(--pf-muted);
 }
 
-/* Badges del panel (más específicos que Bootstrap) */
+/* Badges del panel (mÃ¡s especÃ­ficos que Bootstrap) */
 .pf-panel .badge {
   display: inline-block;
   padding: 0.28rem 0.7rem;
@@ -168,13 +163,74 @@
   color: #b91c1c;
 }
 
+/* Tablas Bootstrap dentro de paneles (Comentarios, etc.) */
+.pf-panel .table {
+  font-size: 0.88rem;
+  margin: 0;
+}
+.pf-panel .table thead th {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--pf-muted);
+  background: #f8fafc;
+  border-bottom: 1px solid var(--pf-border);
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.pf-panel .table tbody td {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid rgba(44,95,138,0.07);
+  vertical-align: middle;
+}
+.pf-panel .table tbody tr:last-child td { border-bottom: 0; }
+.pf-panel .table-hover tbody tr:hover { background: #fafcfd; }
+.pf-panel .card.shadow-sm {
+  border: 1px solid rgba(44,95,138,0.08);
+  border-radius: 1.15rem;
+  box-shadow: 0 8px 24px rgba(30,58,92,0.04) !important;
+  overflow: hidden;
+}
+.pf-panel .card.shadow-sm .card-body { padding: 1.15rem; }
+.pf-panel .card.shadow-sm .card-body.p-0 { padding: 0; }
+.pf-panel .btn-group .btn.btn-sm { font-size: 0.72rem; font-weight: 700; padding: 0.28rem 0.65rem; border-radius: 0.5rem; line-height: 1.15; }
+/* Filtros de estado: botones separados y fáciles de pulsar */
+.pf-panel .pf-filtros-estado {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.pf-panel .pf-filtros-estado .btn {
+  margin-left: 0 !important;
+  border-radius: 0.5rem !important;
+  flex: 0 0 auto;
+}
+.pf-panel .table .btn.btn-sm {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.28rem 0.65rem;
+  border-radius: 0.5rem;
+  line-height: 1.15;
+}
+
 /* Botones del panel */
 .pf-panel .btn {
   border: none;
-  border-radius: 0.65rem;
-  font-size: 0.78rem;
+  border-radius: 0.5rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  padding: 0.42rem 0.85rem;
+  padding: 0.28rem 0.65rem;
+  line-height: 1.15;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-family: inherit;
+  text-decoration: none;
+  vertical-align: middle;
+  user-select: none;
   cursor: pointer;
   transition: transform 0.12s, box-shadow 0.12s, background 0.15s;
 }
@@ -265,7 +321,7 @@
   box-shadow: 0 12px 26px rgba(44, 95, 138, 0.18);
 }
 
-/* Accesos rápidos - dashboard admin */
+/* Accesos rÃ¡pidos - dashboard admin */
 .pf-panel .admin-quick-access {
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 1rem;
@@ -381,7 +437,7 @@
   flex-shrink: 0;
 }
 
-/* Barras verticales (7 días) */
+/* Barras verticales (7 dÃ­as) */
 .pf-panel .bars-week {
   display: flex;
   align-items: flex-end;
@@ -426,7 +482,7 @@
   text-transform: uppercase;
 }
 
-/* Catálogo y tarjetas de compra */
+/* CatÃ¡logo y tarjetas de compra */
 .pf-panel .catalogo-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -492,7 +548,7 @@
   from { height: 0; }
 }
 
-/* ═══════════════ Perfil ═══════════════ */
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• Perfil â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 .pf-perfil-panel .profile-wrap { padding: 1.6rem; }
 
 .pf-perfil-panel .pf-perfil-side {
@@ -569,7 +625,7 @@
   border: 1px solid #f2ddb0;
 }
 
-/* ═══════════════ Mascotas y horarios ═══════════════ */
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• Mascotas y horarios â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 .pf-cliente-panel .btn-edit-outline {
   border: 1px solid #2C5F8A;
   color: #25517A;
@@ -588,7 +644,7 @@
   box-shadow: 0 0 0 0.25rem rgba(16, 185, 129, 0.25);
 }
 
-/* ═══════════════ Familia inventario / recetas / proveedores ═══════════════ */
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• Familia inventario / recetas / proveedores â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 .pf-inventario-panel {
   --primary-green: #2C5F8A;
   --primary-green-hover: #25517A;
@@ -612,7 +668,7 @@
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
-.pf-inventario-panel .rec-container { max-width: 1400px; }
+.pf-inventario-panel .rec-container { max-width: 1200px; }
 
 .pf-inventario-panel .header-section {
   display: flex;
@@ -718,47 +774,92 @@
 .pf-inventario-panel .custom-input.w-cant { width: 100px; }
 
 .pf-inventario-panel .btn-custom-primary {
-  background-color: var(--primary-green);
-  color: white;
+  background: var(--pf-primary, #2C5F8A);
+  color: #fff;
   border: none;
-  padding: 0.65rem 1.5rem;
-  border-radius: 10px;
+  padding: 0.28rem 0.65rem;
+  border-radius: 0.5rem;
   font-weight: 700;
+  font-size: 0.72rem;
+  line-height: 1.15;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-family: inherit;
+  text-decoration: none;
+  vertical-align: middle;
+  user-select: none;
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition: transform 0.12s, box-shadow 0.12s, background 0.15s;
 }
 
 .pf-inventario-panel .btn-custom-primary:hover {
-  background-color: var(--primary-green-hover);
+  background: #25517a;
+  transform: translateY(-1px);
 }
 
 .pf-inventario-panel .btn-refresh {
-  background-color: var(--mint-light);
-  color: var(--primary-green-hover);
-  border: 1px solid var(--primary-green);
-  padding: 0.6rem 1.2rem;
-  border-radius: 10px;
+  background: transparent;
+  color: var(--pf-primary, #2C5F8A);
+  border: 1.5px solid var(--pf-primary, #2C5F8A);
+  padding: 0.28rem 0.65rem;
+  border-radius: 0.5rem;
   font-weight: 700;
+  font-size: 0.72rem;
+  line-height: 1.15;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-family: inherit;
+  text-decoration: none;
+  vertical-align: middle;
+  user-select: none;
   cursor: pointer;
+  transition: transform 0.12s, box-shadow 0.12s, background 0.15s;
 }
 
 .pf-inventario-panel .btn-refresh:hover {
-  background-color: var(--mint-accent);
+  background: var(--pf-primary, #2C5F8A);
+  color: #fff;
+  transform: translateY(-1px);
 }
 
 .pf-inventario-panel .btn-add {
-  background-color: var(--primary-green);
-  color: white;
-  border: none;
-  padding: 0.6rem 1.5rem;
-  border-radius: 10px;
+  background: transparent;
+  color: var(--pf-primary, #2C5F8A);
+  border: 1.5px solid var(--pf-primary, #2C5F8A);
+  padding: 0.28rem 0.65rem;
+  border-radius: 0.5rem;
   font-weight: 700;
+  font-size: 0.72rem;
+  line-height: 1.15;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-family: inherit;
+  text-decoration: none;
+  vertical-align: middle;
+  user-select: none;
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition: transform 0.12s, box-shadow 0.12s, background 0.15s, color 0.15s;
 }
 
 .pf-inventario-panel .btn-add:hover {
-  background-color: var(--primary-green-hover);
+  background: var(--pf-primary, #2C5F8A);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.pf-inventario-panel .btn-add:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
 }
 
 .pf-inventario-panel .grid-sections {
@@ -866,45 +967,48 @@
 
 .pf-inventario-panel .btn-action-outline {
   background: transparent;
-  padding: 0.45rem 0.9rem;
-  border-radius: 8px;
-  font-size: 0.85rem;
-  font-weight: 600;
+  padding: 0.42rem 0.85rem;
+  border-radius: 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s ease-in-out;
+  transition: transform 0.12s, box-shadow 0.12s, background 0.15s, color 0.15s;
 }
 
 .pf-inventario-panel .btn-edit-outline {
-  border: 1px solid #2C5F8A;
-  color: #25517A;
+  background: #EAF2FA;
+  color: var(--pf-primary, #2C5F8A);
+  border: none;
 }
 
 .pf-inventario-panel .btn-edit-outline:hover {
-  background-color: #2C5F8A;
-  color: #ffffff;
-  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.2);
+  background: #dceaf5;
+  color: #25517a;
+  transform: translateY(-1px);
 }
 
 .pf-inventario-panel .btn-delete-outline {
-  border: 1px solid #ef4444;
-  color: #dc2626;
+  background: #FDE8E8;
+  color: #b91c1c;
+  border: none;
 }
 
 .pf-inventario-panel .btn-delete-outline:hover {
-  background-color: #ef4444;
-  color: #ffffff;
-  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.2);
+  background: #fbd1d1;
+  color: #991b1b;
+  transform: translateY(-1px);
 }
 
 .pf-inventario-panel .btn-received-outline {
-  border: 1px solid #16a34a;
-  color: #15803d;
+  background: #E6F7F0;
+  color: #0f7a4d;
+  border: none;
 }
 
 .pf-inventario-panel .btn-received-outline:hover {
-  background-color: #16a34a;
-  color: #ffffff;
-  box-shadow: 0 2px 6px rgba(22, 163, 74, 0.2);
+  background: #d1f0e2;
+  color: #0a6640;
+  transform: translateY(-1px);
 }
 
 .pf-inventario-panel .full-width-card { width: 100%; }
@@ -997,19 +1101,30 @@
 }
 
 .pf-inventario-panel .btn-fabricar {
-  background-color: var(--primary-green);
-  color: white;
+  background: var(--pf-primary, #2C5F8A);
+  color: #fff;
   border: none;
-  padding: 0.45rem 1rem;
-  border-radius: 8px;
+  padding: 0.28rem 0.65rem;
+  border-radius: 0.5rem;
   font-weight: 700;
-  font-size: 0.85rem;
+  font-size: 0.72rem;
+  line-height: 1.15;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-family: inherit;
+  text-decoration: none;
+  vertical-align: middle;
+  user-select: none;
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition: transform 0.12s, box-shadow 0.12s, background 0.15s;
 }
 
 .pf-inventario-panel .btn-fabricar:hover {
-  background-color: var(--primary-green-hover);
+  background: #25517a;
+  transform: translateY(-1px);
 }
 
 .pf-inventario-panel .btn-fabricar:disabled {
@@ -1021,19 +1136,31 @@
 
 /* Proveedores */
 .pf-inventario-panel .btn-cancel {
-  background-color: transparent;
-  color: var(--text-muted);
-  border: 1px solid var(--border-color);
-  padding: 0.65rem 1.5rem;
-  border-radius: 10px;
-  font-weight: 600;
+  background: transparent;
+  color: var(--pf-muted, #6b7280);
+  border: 1.5px solid var(--border-color, #e5e7eb);
+  padding: 0.28rem 0.65rem;
+  border-radius: 0.5rem;
+  font-weight: 700;
+  font-size: 0.72rem;
+  line-height: 1.15;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-family: inherit;
+  text-decoration: none;
+  vertical-align: middle;
+  user-select: none;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: transform 0.12s, box-shadow 0.12s, background 0.15s;
 }
 
 .pf-inventario-panel .btn-cancel:hover {
   border-color: #9ca3af;
   color: var(--text-dark);
+  transform: translateY(-1px);
 }
 
 .pf-inventario-panel .badge-estado {
@@ -1142,19 +1269,31 @@
 .pf-inventario-panel .receta-actions { margin-bottom: 1rem; }
 
 .pf-inventario-panel .btn-add-small {
-  background-color: var(--primary-green);
-  color: white;
-  border: none;
-  padding: 0.5rem 1.2rem;
-  border-radius: 8px;
+  background: transparent;
+  color: var(--pf-primary, #2C5F8A);
+  border: 1.5px solid var(--pf-primary, #2C5F8A);
+  padding: 0.28rem 0.65rem;
+  border-radius: 0.5rem;
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.72rem;
+  line-height: 1.15;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-family: inherit;
+  text-decoration: none;
+  vertical-align: middle;
+  user-select: none;
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition: transform 0.12s, box-shadow 0.12s, background 0.15s, color 0.15s;
 }
 
 .pf-inventario-panel .btn-add-small:hover {
-  background-color: var(--primary-green-hover);
+  background: var(--pf-primary, #2C5F8A);
+  color: #fff;
+  transform: translateY(-1px);
 }
 
 .pf-inventario-panel .add-form {
@@ -1169,17 +1308,10 @@
   padding: 0.55rem 1rem;
 }
 
-.pf-inventario-panel .add-form .btn-custom-primary {
-  padding: 0.55rem 1.5rem;
-}
-
-.pf-inventario-panel .add-form .btn-cancel {
-  padding: 0.55rem 1.5rem;
-}
-
+.pf-inventario-panel .add-form .btn-custom-primary,
+.pf-inventario-panel .add-form .btn-cancel,
 .pf-inventario-panel .add-form .actions-wrapper .btn-action-outline {
-  padding: 0.35rem 0.8rem;
-  font-size: 0.8rem;
+  /* hereda tamaÃ±o unificado */
 }
 
 .pf-inventario-panel .alert-error {
@@ -1192,3 +1324,256 @@
   font-weight: 600;
   font-size: 0.9rem;
 }
+
+.pf-inventario-panel .pf-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.pf-inventario-panel .pf-table-wrap .custom-table {
+  min-width: 640px;
+}
+.pf-inventario-panel .pf-table-wrap .custom-table th,
+.pf-inventario-panel .pf-table-wrap .custom-table td {
+  white-space: nowrap;
+}
+.pf-inventario-panel .pf-table-wrap .custom-table td:first-child,
+.pf-inventario-panel .pf-table-wrap .custom-table th:first-child {
+  white-space: normal;
+}
+
+.pf-inventario-panel .receta-empty-select {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  color: var(--text-muted);
+}
+.pf-inventario-panel .receta-empty-select-icon {
+  width: 64px; height: 64px; border-radius: 1rem; margin: 0 auto 1rem;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--mint-light); color: var(--primary-green); font-size: 1.75rem;
+}
+.pf-inventario-panel .receta-empty-select h5 { color: var(--text-dark); font-weight: 700; margin-bottom: 0.35rem; }
+.pf-inventario-panel .receta-empty-select p { margin: 0; font-size: 0.92rem; line-height: 1.6; }
+
+.pf-inventario-panel .edit-card .card-header-custom {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: #fff;
+}
+.pf-inventario-panel .edit-card {
+  border-color: rgba(245, 158, 11, 0.25);
+  box-shadow: 0 8px 24px rgba(245, 158, 11, 0.08);
+}
+
+@media (max-width: 991.98px) {
+  .pf-inventario-panel .split-layout { flex-direction: column; }
+  .pf-inventario-panel .left-panel { width: 100%; }
+  .pf-inventario-panel .right-panel { width: 100%; }
+  .pf-inventario-panel .producto-list { max-height: 320px; }
+}
+
+@media (max-width: 767.98px) {
+  .pf-inventario-panel .inventario-container,
+  .pf-inventario-panel .inv-disp-container,
+  .pf-inventario-panel .prov-container,
+  .pf-inventario-panel .rec-container {
+    padding: 1.25rem 1rem;
+  }
+  .pf-inventario-panel .header-section,
+  .pf-inventario-panel .pf-dashboard-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .pf-inventario-panel .pf-dashboard-hero .btn-refresh,
+  .pf-inventario-panel .pf-dashboard-hero .btn-add {
+    width: 100%;
+  }
+  .pf-inventario-panel .row-form { flex-direction: column; align-items: stretch; }
+  .pf-inventario-panel .form-group.w-fixed { width: 100%; }
+  .pf-inventario-panel .form-group.align-end { width: 100%; }
+  .pf-inventario-panel .form-group.align-end .btn-custom-primary,
+  .pf-inventario-panel .form-group.align-end .btn-cancel,
+  .pf-inventario-panel .form-group.align-end .btn-refresh,
+  .pf-inventario-panel .form-group.align-end .btn-add { width: 100%; }
+  .pf-inventario-panel .form-group.d-flex { flex-direction: column !important; align-items: stretch !important; }
+  .pf-inventario-panel .stats-row { flex-direction: column; }
+  .pf-inventario-panel .actions-wrapper { flex-wrap: wrap; }
+  .pf-inventario-panel .card-body-custom { padding: 1.15rem; }
+  .pf-inventario-panel .custom-table th,
+  .pf-inventario-panel .custom-table td { padding: 0.75rem 1rem; font-size: 0.88rem; }
+  .pf-inventario-panel .add-form { flex-direction: column; align-items: stretch; }
+  .pf-inventario-panel .add-form .custom-input,
+  .pf-inventario-panel .add-form .custom-input.w-cant,
+  .pf-inventario-panel .add-form .btn-custom-primary { width: 100% !important; }
+}
+
+@media (max-width: 575.98px) {
+  .pf-inventario-panel .card-header-custom h5 { font-size: 1rem; }
+  .pf-inventario-panel .btn-action-outline { padding: 0.32rem 0.6rem; font-size: 0.78rem; }
+  .pf-inventario-panel .producto-item { padding: 0.85rem 1rem; flex-direction: column; align-items: flex-start; gap: 0.35rem; }
+}
+/* Perfil rediseÃ±ado */
+.pf-profile-cover {
+  position: relative;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  border: 1px solid rgba(44,95,138,0.08);
+  box-shadow: 0 14px 36px rgba(30,58,92,0.08);
+  background: #fff;
+}
+.pf-profile-cover-bg {
+  height: 140px;
+  position: relative;
+  background: linear-gradient(135deg, #eaf2fa 0%, #f5efe5 100%);
+}
+.pf-profile-cover-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+.pf-profile-cover-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(30,58,92,0.25) 0%, rgba(44,95,138,0.10) 45%, rgba(245,240,232,0.15) 100%);
+}
+.pf-profile-cover-body {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 1.5rem 1.5rem;
+  margin-top: -52px;
+  position: relative;
+}
+.pf-profile-identity { display: flex; align-items: flex-end; gap: 1rem; }
+.pf-profile-avatar { border: 5px solid #fff; box-shadow: 0 12px 28px rgba(30,58,92,0.16); }
+.pf-profile-identity-text { padding-bottom: 0.2rem; }
+.pf-profile-friendly { font-size: 0.85rem; color: var(--pf-primary); font-weight: 600; }
+.pf-profile-cover-actions { display: flex; gap: 0.5rem; padding-bottom: 0.2rem; flex-wrap: wrap; }
+.pf-profile-info-list { display: flex; flex-direction: column; gap: 0.85rem; }
+.pf-profile-info-item {
+  display: flex; align-items: flex-start; gap: 0.75rem;
+  padding: 0.75rem 0; border-bottom: 1px solid rgba(44,95,138,0.07);
+}
+.pf-profile-info-item:last-child { border-bottom: 0; padding-bottom: 0; }
+.pf-profile-info-icon {
+  width: 38px; height: 38px; border-radius: 0.75rem; background: var(--pf-primary-light);
+  color: var(--pf-primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.pf-profile-info-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--pf-muted); }
+.pf-profile-info-value { font-size: 0.92rem; font-weight: 600; color: var(--pf-navy); word-break: break-word; }
+.pf-profile-tip {
+  background: linear-gradient(135deg, #f4f9ff 0%, #fffaf2 100%);
+  border: 1px solid rgba(44,95,138,0.08);
+  color: #4a6178;
+  padding: 0.9rem 1rem;
+  border-radius: 0.9rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+.pf-profile-tip i { color: var(--pf-amber-dark); }
+.pf-input-icon-wrap { position: relative; }
+.pf-input-icon { position: absolute; left: 0.9rem; top: 50%; transform: translateY(-50%); color: #7a93ab; }
+.pf-input-with-icon { padding-left: 2.4rem !important; }
+@media (max-width: 767.98px) {
+  .pf-profile-cover-body { flex-direction: column; align-items: flex-start; margin-top: -44px; }
+  .pf-profile-identity { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+  .pf-profile-cover-actions { width: 100%; }
+  .pf-profile-cover-actions .btn { flex: 1; }
+}
+/* Perfil - tarjetas */
+.pf-profile-cover-bg { height: 170px; }
+.pf-profile-info-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+.pf-profile-info-card {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+  border: 1px solid rgba(44,95,138,0.08);
+  border-radius: 1rem;
+  padding: 1rem;
+  box-shadow: 0 6px 18px rgba(30,58,92,0.03);
+}
+.pf-profile-info-card .pf-profile-info-icon { margin-bottom: 0.65rem; }
+.pf-profile-info-card .pf-profile-info-label { margin-bottom: 0.15rem; }
+.pf-profile-info-card .pf-profile-info-value { font-size: 0.9rem; line-height: 1.4; }
+.pf-profile-form-cards { display: flex; flex-direction: column; gap: 1rem; }
+.pf-profile-form-card {
+  background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+  border: 1px solid rgba(44,95,138,0.08);
+  border-radius: 1rem;
+  padding: 1rem 1rem 1.1rem;
+}
+.pf-profile-form-card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+.pf-profile-form-card-head .pf-profile-info-icon { width: 40px; height: 40px; border-radius: 0.8rem; }
+.pf-profile-form-card .form-control { border-radius: 0.75rem; }
+@media (max-width: 575.98px) {
+  .pf-profile-info-cards { grid-template-columns: 1fr; }
+}
+/* Override final - botones compactos estilo Admin/Usuarios */
+.pf-panel .btn,
+.pf-panel .btn.btn-sm,
+.pf-panel .btn-group .btn,
+.pf-panel .btn-group .btn.btn-sm,
+.pf-panel .table .btn,
+.pf-panel .table .btn.btn-sm,
+.pf-inventario-panel .btn-custom-primary,
+.pf-inventario-panel .btn-refresh,
+.pf-inventario-panel .btn-add,
+.pf-inventario-panel .btn-action-outline,
+.pf-inventario-panel .btn-fabricar,
+.pf-inventario-panel .btn-cancel,
+.pf-inventario-panel .btn-add-small {
+  padding: 0.14rem 0.55rem !important;
+  font-size: 0.72rem !important;
+  line-height: 1.15 !important;
+  border-radius: 0.5rem !important;
+  font-weight: 700 !important;
+  min-height: unset !important;
+  height: auto !important;
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.3rem !important;
+  vertical-align: middle !important;
+}
+/* Normaliza borde: los botones rellenos sin borde quedan igual de altos que los outline */
+.pf-inventario-panel .btn-custom-primary,
+.pf-inventario-panel .btn-fabricar,
+.pf-panel .btn-verify,
+.pf-panel .btn-rol-up,
+.pf-panel .btn-rol-out,
+.pf-panel .btn-suspender,
+.pf-panel .btn-activar {
+  border: 1.5px solid transparent !important;
+}
+
+/* Todos los botones del hero son compactos y no se estiran en el flex */
+.pf-dashboard-hero > button {
+  align-self: center !important;
+  flex: 0 0 auto !important;
+}
+
+.pf-inventario-panel .btn-add,
+.pf-inventario-panel .btn-add-small {
+  border: 1.5px solid var(--pf-primary, #2C5F8A) !important;
+  background: transparent !important;
+  color: var(--pf-primary, #2C5F8A) !important;
+}
+
+.pf-inventario-panel .btn-add:hover,
+.pf-inventario-panel .btn-add-small:hover {
+  background: var(--pf-primary, #2C5F8A) !important;
+  color: #fff !important;
+}
+
+
+

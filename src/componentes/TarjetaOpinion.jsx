@@ -1,27 +1,43 @@
 import { Estrellas } from './Estrellas.jsx'
 
-export function TarjetaOpinion({ opinion }) {
+function obtenerIniciales(nombre) {
+  const partes = String(nombre || '')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+
+  if (!partes.length) return '?'
+
+  return partes
+    .slice(0, 2)
+    .map((palabra) => palabra[0])
+    .join('')
+    .toUpperCase()
+}
+
+export function TarjetaOpinion({ opinion, indice = 0 }) {
+  const iniciales = obtenerIniciales(opinion.nombreUsuario)
+
   return (
-    <div className="card h-100 shadow-sm border-0 rounded-4 p-3 border">
-      <div className="card-body p-2">
-        <div className="d-flex align-items-center gap-3 mb-3">
-          <div
-            className="rounded-circle border border-3 border-success p-1 d-flex align-items-center justify-content-center"
-            style={{ width: 60, height: 60, overflow: 'hidden', background: '#e9ecef' }}
-          >
-            <span className="fs-4">🐾</span>
-          </div>
-          <div>
-            <h6 className="fw-bold text-dark mb-0">{opinion.nombreUsuario}</h6>
-            <p className="text-secondary small mb-0">{opinion.detallesMascota}</p>
-            <span className="text-muted" style={{ fontSize: '0.72rem' }}>{opinion.fecha}</span>
-          </div>
+    <div className="pf-card pf-review-card h-100">
+      <div className="pf-review-card-head">
+        <span
+          className={`pf-review-avatar pf-avatar-${indice % 4}`}
+          style={{ '--pf-avatar-delay': `${(indice % 3) * 0.35}s` }}
+        >
+          <span className="pf-avatar-face">{iniciales}</span>
+          <span className="pf-avatar-status" aria-hidden="true" />
+        </span>
+        <div className="pf-review-card-meta">
+          <h6 className="fw-bold mb-0">{opinion.nombreUsuario}</h6>
+          <p className="text-secondary small mb-1">{opinion.detallesMascota}</p>
+          <span className="pf-review-date"><i className="bi bi-calendar3 me-1" />{opinion.fecha}</span>
         </div>
-
-        <Estrellas calificacion={Number(opinion.calificacion)} />
-
-        <p className="card-text text-secondary mt-2 small lh-sm">{opinion.comentario}</p>
       </div>
+
+      <Estrellas calificacion={Number(opinion.calificacion)} />
+
+      <p className="pf-review-comment mb-0">{opinion.comentario}</p>
     </div>
   )
 }

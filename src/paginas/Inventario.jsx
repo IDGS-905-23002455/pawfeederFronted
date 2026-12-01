@@ -34,10 +34,11 @@ export default function Inventario() {
   return (
     <div className="pf-inventario-panel">
       <div className="inventario-container">
-        <div className="header-section">
-          <div>
-            <span className="sub-tag">MÓDULO DE HARDWARE E INVENTARIO</span>
-            <h2>Control de Producción e Inventario PawFeeder</h2>
+        <div className="pf-dashboard-hero mb-4">
+          <div className="pf-dashboard-hero-copy">
+            <span className="admin-eyebrow">MÓDULO DE HARDWARE E INVENTARIO</span>
+            <h2 className="admin-title mb-1">Control de Producción e Inventario</h2>
+            <p className="admin-subtitle mb-0">Supervisa componentes, pedidos y stock de forma clara y rápida.</p>
           </div>
           <button className="btn-refresh" onClick={obtenerInventario} disabled={cargando}>
             Actualizar Stocks
@@ -120,59 +121,7 @@ export default function Inventario() {
             <h5>Pedidos a Proveedor — Pendientes ({pedidos.length})</h5>
           </div>
           <div className="card-body-custom p-0">
-            <table className="custom-table">
-              <thead>
-                <tr>
-                  <th>Folio</th>
-                  <th>Proveedor</th>
-                  <th>Componente</th>
-                  <th className="text-center">Cantidad</th>
-                  <th>Fecha</th>
-                  <th className="text-center">Acciones</th>
-                </tr>
-              </thead>
-              <tbody>
-                {pedidos.map((pedido) => (
-                  <tr key={pedido.folio}>
-                    <td className="fw-bold text-dark">{pedido.folio}</td>
-                    <td>{pedido.proveedor}</td>
-                    <td>{pedido.componente}</td>
-                    <td className="text-center">
-                      <span className="badge-stock">
-                        {pedido.cantidad} {pedido.unidadMedida}
-                      </span>
-                    </td>
-                    <td>{pedido.fecha}</td>
-                    <td className="text-center">
-                      <div className="actions-wrapper">
-                        <button className="btn-action-outline btn-edit-outline" onClick={() => verDetallePedido(pedido)}>
-                          Detalle
-                        </button>
-                        <button className="btn-action-outline btn-received-outline" onClick={() => marcarRecibido(pedido)}>
-                          Recibido
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-                {pedidos.length === 0 && (
-                  <tr>
-                    <td colSpan="6" className="text-center py-4 text-muted">
-                      No hay pedidos pendientes.
-                    </td>
-                  </tr>
-                )}
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        {pedidosRecibidos.length > 0 && (
-          <div className="custom-card full-width-card mb-4">
-            <div className="card-header-custom" style={{ backgroundColor: '#D8E7F5', color: '#25517A' }}>
-              <h5>Pedidos Recibidos ({pedidosRecibidos.length})</h5>
-            </div>
-            <div className="card-body-custom p-0">
+            <div className="pf-table-wrap">
               <table className="custom-table">
                 <thead>
                   <tr>
@@ -181,10 +130,11 @@ export default function Inventario() {
                     <th>Componente</th>
                     <th className="text-center">Cantidad</th>
                     <th>Fecha</th>
+                    <th className="text-center">Acciones</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {pedidosRecibidos.map((pedido) => (
+                  {pedidos.map((pedido) => (
                     <tr key={pedido.folio}>
                       <td className="fw-bold text-dark">{pedido.folio}</td>
                       <td>{pedido.proveedor}</td>
@@ -195,10 +145,69 @@ export default function Inventario() {
                         </span>
                       </td>
                       <td>{pedido.fecha}</td>
+                      <td className="text-center">
+                        <div className="actions-wrapper">
+                          <button className="btn-action-outline btn-edit-outline" onClick={() => verDetallePedido(pedido)}>
+                            Detalle
+                          </button>
+                          <button className="btn-action-outline btn-received-outline" onClick={() => marcarRecibido(pedido)}>
+                            Recibido
+                          </button>
+                        </div>
+                      </td>
                     </tr>
                   ))}
+                  {pedidos.length === 0 && (
+                    <tr>
+                      <td colSpan="6" className="py-4">
+                        <div className="pf-empty-state">
+                          <div className="pf-empty-icon"><i className="bi bi-box-seam"></i></div>
+                          <div className="pf-empty-title">No hay pedidos pendientes</div>
+                          <p className="pf-empty-text">Cuando registres un pedido a proveedor, aparecerá aquí.</p>
+                        </div>
+                      </td>
+                    </tr>
+                  )}
                 </tbody>
               </table>
+            </div>
+          </div>
+        </div>
+
+        {pedidosRecibidos.length > 0 && (
+          <div className="custom-card full-width-card mb-4">
+            <div className="card-header-custom" style={{ backgroundColor: '#D8E7F5', color: '#25517A' }}>
+              <h5>Pedidos Recibidos ({pedidosRecibidos.length})</h5>
+            </div>
+            <div className="card-body-custom p-0">
+              <div className="pf-table-wrap">
+                <table className="custom-table">
+                  <thead>
+                    <tr>
+                      <th>Folio</th>
+                      <th>Proveedor</th>
+                      <th>Componente</th>
+                      <th className="text-center">Cantidad</th>
+                      <th>Fecha</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {pedidosRecibidos.map((pedido) => (
+                      <tr key={pedido.folio}>
+                        <td className="fw-bold text-dark">{pedido.folio}</td>
+                        <td>{pedido.proveedor}</td>
+                        <td>{pedido.componente}</td>
+                        <td className="text-center">
+                          <span className="badge-stock">
+                            {pedido.cantidad} {pedido.unidadMedida}
+                          </span>
+                        </td>
+                        <td>{pedido.fecha}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
         )}
@@ -244,8 +253,8 @@ export default function Inventario() {
         </div>
 
         {componenteEditando && (
-          <div className="custom-card mb-4 border-warning">
-            <div className="card-header-custom bg-warning text-dark">
+          <div className="custom-card mb-4 edit-card">
+            <div className="card-header-custom">
               <h5>Editar Componente: {componenteEditando.nombre}</h5>
             </div>
             <div className="card-body-custom">
@@ -289,42 +298,48 @@ export default function Inventario() {
             <h5>Materia Prima en Stock</h5>
           </div>
           <div className="card-body-custom p-0">
-            <table className="custom-table">
-              <thead>
-                <tr>
-                  <th>Componente</th>
-                  <th className="text-center">Cantidad</th>
-                  <th className="text-center">Acciones</th>
-                </tr>
-              </thead>
-              <tbody>
-                {componentes.map((item) => (
-                  <tr key={item.id}>
-                    <td className="fw-bold text-dark">{item.nombre}</td>
-                    <td className="text-center">
-                      <span className={`badge-stock${item.stock <= 3 ? ' badge-low' : ''}`}>{item.stock} pza</span>
-                    </td>
-                    <td className="text-center">
-                      <div className="actions-wrapper">
-                        <button className="btn-action-outline btn-edit-outline" onClick={() => seleccionarParaEditar(item)}>
-                          Editar
-                        </button>
-                        <button className="btn-action-outline btn-delete-outline" onClick={() => eliminarComponente(item)}>
-                          Eliminar
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-                {componentes.length === 0 && (
+            <div className="pf-table-wrap">
+              <table className="custom-table">
+                <thead>
                   <tr>
-                    <td colSpan="3" className="text-center py-4 text-muted">
-                      No hay componentes registrados
-                    </td>
+                    <th>Componente</th>
+                    <th className="text-center">Cantidad</th>
+                    <th className="text-center">Acciones</th>
                   </tr>
-                )}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {componentes.map((item) => (
+                    <tr key={item.id}>
+                      <td className="fw-bold text-dark">{item.nombre}</td>
+                      <td className="text-center">
+                        <span className={`badge-stock${item.stock <= 3 ? ' badge-low' : ''}`}>{item.stock} pza</span>
+                      </td>
+                      <td className="text-center">
+                        <div className="actions-wrapper">
+                          <button className="btn-action-outline btn-edit-outline" onClick={() => seleccionarParaEditar(item)}>
+                            Editar
+                          </button>
+                          <button className="btn-action-outline btn-delete-outline" onClick={() => eliminarComponente(item)}>
+                            Eliminar
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                  {componentes.length === 0 && (
+                    <tr>
+                      <td colSpan="3" className="py-4">
+                        <div className="pf-empty-state">
+                          <div className="pf-empty-icon"><i className="bi bi-cpu"></i></div>
+                          <div className="pf-empty-title">No hay componentes registrados</div>
+                          <p className="pf-empty-text">Registra componentes para controlar el stock de hardware.</p>
+                        </div>
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </div>

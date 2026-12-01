@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { api } from '../api.js'
-import { toast } from '../ui/toast.js'
+import { toast, confirmar } from '../ui/toast.js'
 
 function mapPedido(p) {
   return {
@@ -120,7 +120,12 @@ export function useInventario() {
   }
 
   const marcarRecibido = async (pedido) => {
-    if (!window.confirm(`¿Marcar el pedido ${pedido.folio} como recibido?`)) return
+    if (!(await confirmar({
+      titulo: 'Marcar pedido recibido',
+      texto: `¿Marcar el pedido ${pedido.folio} como recibido?`,
+      confirmText: 'Sí, marcar recibido',
+      icon: 'question',
+    }))) return
     setCargando(true)
     try {
       const actualizado = await api.recibirPedidoProveedor(pedido.id)
@@ -212,7 +217,12 @@ export function useInventario() {
   }
 
   const eliminarComponente = async (item) => {
-    if (!window.confirm(`¿Estás segura de eliminar el componente '${item.nombre}'?`)) return
+    if (!(await confirmar({
+      titulo: 'Eliminar componente',
+      texto: `¿Estás segura de eliminar el componente '${item.nombre}'?`,
+      confirmText: 'Sí, eliminar',
+      icon: 'warning',
+    }))) return
 
     setCargando(true)
     try {

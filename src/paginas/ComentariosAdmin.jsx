@@ -34,12 +34,13 @@ export default function ComentariosAdmin() {
   return (
     <div className="pf-panel">
       <div className="container py-4">
-        <div className="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
-          <div>
-            <h2 className="fw-bold mb-1">Comentarios de Clientes</h2>
-            <p className="text-muted mb-0">Revisa, responde y da seguimiento a las opiniones publicadas en la web.</p>
+        <div className="pf-dashboard-hero mb-4">
+          <div className="pf-dashboard-hero-copy">
+            <span className="admin-eyebrow">COMENTARIOS</span>
+            <h2 className="admin-title mb-1">Comentarios de Clientes</h2>
+            <p className="admin-subtitle mb-0">Revisa, responde y da seguimiento a las opiniones publicadas en la web.</p>
           </div>
-          <button className="btn btn-outline-secondary btn-sm" onClick={cargarOpiniones}>
+          <button className="btn btn-outline btn-sm" onClick={cargarOpiniones}>
             Actualizar listado
           </button>
         </div>
@@ -47,7 +48,7 @@ export default function ComentariosAdmin() {
         {error && (
           <div className="alert alert-danger d-flex justify-content-between align-items-center">
             <span>{mensajeError}</span>
-            <button className="btn btn-sm btn-outline-danger" onClick={() => setError(false)}>
+            <button className="btn btn-sm btn-suspender" onClick={() => setError(false)}>
               Cerrar
             </button>
           </div>
@@ -91,10 +92,10 @@ export default function ComentariosAdmin() {
 
         <div className="card shadow-sm mb-4">
           <div className="card-body d-flex flex-wrap gap-3 align-items-center">
-            <div className="btn-group">
+            <div className="pf-filtros-estado">
               {opcionesEstado.map((e) => (
                 <button
-                  className={`btn btn-sm ${filtroEstado === e ? 'btn-success' : 'btn-outline-success'}`}
+                  className={`btn btn-sm ${filtroEstado === e ? 'btn-verify' : 'btn-outline'}`}
                   onClick={() => setFiltroEstado(e)}
                   key={e}
                 >
@@ -122,7 +123,11 @@ export default function ComentariosAdmin() {
         )}
 
         {!cargando && opinionesFiltradas.length === 0 && (
-          <div className="alert alert-info text-center">No hay comentarios que coincidan con el filtro.</div>
+          <div className="pf-empty-state">
+            <div className="pf-empty-icon"><i className="bi bi-chat-square-text"></i></div>
+            <div className="pf-empty-title">No hay comentarios que coincidan</div>
+            <p className="pf-empty-text">Ajusta el filtro o la búsqueda para ver otros resultados.</p>
+          </div>
         )}
 
         {!cargando && opinionesFiltradas.length > 0 && (
@@ -180,10 +185,10 @@ export default function ComentariosAdmin() {
                           {!op.respuestaAdmin && <span className="text-muted small">Sin respuesta</span>}
                         </td>
                         <td className="text-end text-nowrap">
-                          <button className="btn btn-sm btn-outline-success me-1" onClick={() => iniciarEdicion(op)}>
+                          <button className="btn btn-sm btn-verify me-1" onClick={() => iniciarEdicion(op)}>
                             Responder
                           </button>
-                          <button className="btn btn-sm btn-outline-danger" onClick={() => eliminar(op)}>
+                          <button className="btn btn-sm btn-suspender" onClick={() => eliminar(op)}>
                             Eliminar
                           </button>
                         </td>
@@ -231,10 +236,10 @@ export default function ComentariosAdmin() {
                 </div>
               </div>
               <div className="text-end mt-3">
-                <button className="btn btn-outline-secondary me-2" onClick={cancelarEdicion}>
+                <button className="btn btn-outline btn-sm me-2" onClick={cancelarEdicion}>
                   Cancelar
                 </button>
-                <button className="btn btn-success" disabled={guardando} onClick={guardarSeguimiento}>
+                <button className="btn btn-verify btn-sm" disabled={guardando} onClick={guardarSeguimiento}>
                   {guardando && <span className="spinner-border spinner-border-sm me-1"></span>}
                   Guardar seguimiento
                 </button>

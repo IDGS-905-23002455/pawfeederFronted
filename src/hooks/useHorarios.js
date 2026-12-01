@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { api } from '../api.js'
+import { confirmar } from '../ui/toast.js'
 import { useSesion } from './useSesion.js'
 
 const HORA = /^([01]?[0-9]|2[0-3]):[0-5][0-9]$/
@@ -136,7 +137,12 @@ export function useHorarios() {
   }
 
   const eliminarHorario = async (id) => {
-    if (!window.confirm('¿Deseas eliminar esta programación de alimento?')) return
+    if (!(await confirmar({
+      titulo: 'Eliminar horario',
+      texto: '¿Deseas eliminar esta programación de alimento?',
+      confirmText: 'Sí, eliminar',
+      icon: 'warning',
+    }))) return
     try {
       await api.eliminarHorario(id)
       setListaHorarios((prev) => prev.filter((h) => h.id !== id))

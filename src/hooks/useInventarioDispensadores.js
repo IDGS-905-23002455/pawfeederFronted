@@ -1,4 +1,4 @@
-import { toast } from '../ui/toast.js'
+import { toast, confirmar } from '../ui/toast.js'
 import { useCallback, useEffect, useState } from 'react'
 import { api } from '../api.js'
 
@@ -77,7 +77,12 @@ export function useInventarioDispensadores() {
   }
 
   const fabricarDispensador = async (productoId, nombre) => {
-    if (!window.confirm(`¿Fabricar 1 dispensador "${nombre}"?\nSe descontarán los componentes del hardware.`)) return
+    if (!(await confirmar({
+      titulo: 'Fabricar dispensador',
+      texto: `¿Fabricar 1 dispensador "${nombre}"? Se descontarán los componentes del hardware.`,
+      confirmText: 'Sí, fabricar',
+      icon: 'question',
+    }))) return
 
     setCargando(true)
     try {
